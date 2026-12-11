@@ -27,7 +27,6 @@ const DatenschutzPage: React.FC<PageProps> = ({ location }) => {
     ['#hosting', 'Bereitstellung'],
     ['#analytics', 'Webanalyse'],
     ['#contact', 'Kontaktmöglichkeit'],
-    ['#newsletter', 'Newsletter'],
     ['#rights', 'Ihre Rechte'],
     ['#updates', 'Aktualität und Änderungen'],
   ]
@@ -259,132 +258,6 @@ const DatenschutzPage: React.FC<PageProps> = ({ location }) => {
         gesetzlichen Aufbewahrungsfristen unterliegen.
       </p>
 
-      <h2 id="newsletter">Newsletter</h2>
-
-      <h3>Allgemeine Informationen</h3>
-      <p>
-        Wir bieten Ihnen die Möglichkeit, einen Newsletter zu erhalten. Mit
-        unserem Newsletter informieren wir Kunden und Geschäftspartner in
-        regelmäßigen Abständen über die Aktualisierung unseres Dienstes zu
-        informieren.Im Rahmen des Newsletterversands verarbeiten wir folgende
-        personenbezogene Daten:
-      </p>
-      <ul>
-        <li>E-Mail-Adresse</li>
-        <li>Vor- und Nachname</li>
-        <li>
-          Metadaten (z. B. Geräteinformationen, IP-Adresse, Datum- und Uhrzeit
-          der Anmeldung)
-        </li>
-      </ul>
-
-      <h3>Newsletteranmeldung</h3>
-      <p>
-        Wenn Sie sich über unsere Website für den Newsletter anmelden, senden
-        wir an die von Ihnen erstmalig für den Newsletterversand eingetragene
-        E-Mail-Adresse eine Bestätigungsmail im Double-Opt-In-Verfahren. Diese
-        Bestätigungsmail dient der Überprüfung, ob Sie als Inhaber der
-        E-Mail-Adresse den Empfang des Newsletters autorisiert haben. Dabei wird
-        die Anmeldung zum Newsletter protokolliert.
-      </p>
-
-      <h3>Newsletterversand an Bestandskunden</h3>
-      <p>
-        Wenn Sie uns Ihre E-Mail-Adresse beim Kauf von Waren oder
-        Dienstleistungen zur Verfügung gestellt haben, behalten wir uns vor,
-        Ihnen regelmäßig Angebote zu ähnlichen Waren oder Dienstleistungen, wie
-        den bereits gekauften, aus unserem Sortiment per E-Mail zuzusenden.
-        Hierfür müssen wir gem. &sect; 7 Abs. 3 UWG keine gesonderte
-        Einwilligung von Ihnen einholen.
-      </p>
-
-      <h3>Newsletter-Tracking</h3>
-      <p>
-        Unsere Newsletter enthalten sog. Zählpixel. Dabei handelt es sich um
-        eine Miniaturgrafik, die in E-Mails eingebettet wird. So können wir z.
-        B. nachvollziehen, ob und wann eine E-Mail von Ihnen geöffnet wurde und
-        welche in der E-Mail befindlichen Links von Ihnen aufgerufen wurden.
-        Dadurch sind wir in der Lage, Erfolg oder Misserfolg von
-        Online-Marketing-Kampagnen statistisch auszuwerten. Die durch die
-        Zählpixel erhobenen personenbezogenen Daten, werden von uns gespeichert
-        und ausgewertet, um den Newsletterversand zu optimieren und den Inhalt
-        zukünftiger Newsletter noch besser Ihren Interessen anzupassen.
-      </p>
-
-      <h3>Zweck der Verarbeitung</h3>
-      <p>Wir verarbeiten Ihre personenbezogenen Daten für folgende Zwecke:</p>
-      <ul>
-        <li>Newsletterversand: Durchführung von Marketingmaßnahmen.</li>
-        <li>
-          Double-Opt-In-Verfahren: Erfüllung unserer gesetzlichen
-          Nachweispflichten.
-        </li>
-        <li>
-          Newsletter-Tracking: Einblendung personalisierter Werbung,
-          Marktforschung, Erfolgsmessung.
-        </li>
-      </ul>
-
-      <h3>Rechtsgrundlage</h3>
-      <p>
-        Die Rechtsgrundlage für die Verarbeitung Ihrer personenbezogenen Daten
-        im Rahmen des:
-      </p>
-      <ul>
-        <li>
-          Newsletter-Abonnements ist Ihre Einwilligung gem. Art. 6 Abs. 1 S. 1
-          lit. a DSGVO,
-        </li>
-        <li>
-          sowie Newsletter-Trackings ist Ihre Einwilligung gem. Art. 6 Abs. 1 S.
-          1 lit. a DSGVO.
-        </li>
-      </ul>
-
-      <h3>Speicherdauer</h3>
-      <p>
-        Wir löschen Ihre personenbezogenen Daten, sobald sie für die Erreichung
-        des Zweckes der Erhebung nicht mehr erforderlich sind. Im Rahmen des
-        Newslettersversand ist dies grundsätzlich dann der Fall, wenn Sie Ihre
-        Einwilligung widerrufen oder Sie der Verarbeitung widersprechen.In jedem
-        Newsletter befindet sich daher ein entsprechender Opt-Out-Link.
-        Zusätzlich besteht die Möglichkeit, sich jederzeit auch auf unserer
-        Internetseite vom Newsletterversand abzumelden oder uns dies auf andere
-        Weise mitzuteilen. Eine Abmeldung vom Erhalt des Newsletters deuten wir
-        automatisch als Widerruf oder Widerruf.
-      </p>
-
-      <h3>Empfänger personenbezogener Daten</h3>
-      <p>Wir setzen folgende Dienstleister ein:</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Anbieter</th>
-            <th>Anschrift</th>
-            <th>Drittland</th>
-            <th>Geeignete Garantie</th>
-            <th>Weitere Informationen</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Mailjet GmbH</td>
-            <td>Alt-Moabit 2, 10557 Berlin, Germany</td>
-            <td>USA</td>
-            <td>Standarddatenschutzklauseln</td>
-            <td>
-              <Link
-                to="https://www.mailjet.com/de/rechtliches/av-vertrag/"
-                external
-              >
-                mailjet.com/de/rechtliches/av-vertrag
-              </Link>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
       <h2 id="rights">Ihre Rechte</h2>
 
       <h3>Recht auf Bestätigung</h3>
@@ -477,7 +350,7 @@ const DatenschutzPage: React.FC<PageProps> = ({ location }) => {
       <h2 id="updates">Aktualität und Änderungen der Datenschutzhinweise</h2>
       <p>
         Diese Datenschutzhinweise sind aktuell gültig und hat den folgenden
-        Stand: Juni 2022.
+        Stand: Dezember 2026.
       </p>
       <p>
         Wenn wir unsere Website und unsere Angebote weiterentwickeln oder sich
