@@ -1,0 +1,92 @@
+# FMC Dependabot defaults (tech-stack), tuned for this Gatsby site.
+# Schedule: first Friday of each month, 07:00 Europe/Berlin (less active project).
+# See FixMyBerlin/fixmyskills tech-stack/references/dependabot.md
+#
+# Gatsby 5.16 is the last release; many transitive security fixes live in
+# package.json "overrides". Dependabot security updates cannot touch those
+# (they show up as failed "update_files" runs) – check the overrides by hand.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 7 * * FRI#1'
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 1
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
+
+      app-dev-minor-patch:
+        applies-to: version-updates
+        dependency-type: development
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'
+
+      app-framework-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - 'gatsby'
+          - 'gatsby-*'
+          - 'babel-preset-gatsby'
+          - '@parcel/*'
+          - 'react'
+          - 'react-dom'
+          - '@tailwindcss/*'
+          - 'tailwindcss'
+        update-types:
+          - minor
+          - patch
+
+      app-prod-misc-minor-patch:
+        applies-to: version-updates
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'
+        exclude-patterns:
+          - 'gatsby'
+          - 'gatsby-*'
+          - '@parcel/*'
+          - 'react'
+          - 'react-dom'
+          - '@tailwindcss/*'
+          - 'tailwindcss'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 7 * * FRI#1'
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 1
+    labels:
+      - dependencies
+      - github_actions
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'
