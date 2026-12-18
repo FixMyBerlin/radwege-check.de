@@ -3,13 +3,16 @@ import { ChevronDownIcon, BarsArrowUpIcon, BarsArrowDownIcon } from '@heroicons/
 import clsx from 'clsx'
 import React, { Fragment } from 'react'
 
+export const searchOrders = ['desc', 'asc'] as const
+type SearchOrder = (typeof searchOrders)[number]
+
 export type SearchOrderDropdownProps = {
-  searchOrder: string | null
-  setSearchOrder: (order: string | null) => void
+  searchOrder: SearchOrder | null
+  setSearchOrder: (order: SearchOrder | null) => void
 }
 
 export const SearchOrderDropdown = ({ searchOrder, setSearchOrder }: SearchOrderDropdownProps) => {
-  const searchOrderValues = {
+  const searchOrderValues: Record<SearchOrder, { name: string; icon: React.ReactNode }> = {
     desc: {
       name: 'Beste Ergebnisse zuerst',
       icon: <BarsArrowUpIcon className="h-4 w-4" />,
@@ -23,10 +26,13 @@ export const SearchOrderDropdown = ({ searchOrder, setSearchOrder }: SearchOrder
   return (
     <Menu as="div" className="relative inline-block text-left">
       <div>
-        <Menu.Button className="inline-flex min-h-[2.125rem] w-full items-center justify-center rounded-md border border-gray-300 pl-[0.6rem] pr-[0.6rem] text-sm font-normal text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2 focus:ring-offset-gray-100 lg:pr-0">
+        <Menu.Button
+          className="inline-flex min-h-[2.125rem] w-full items-center justify-center rounded-md border border-gray-300 pr-[0.6rem] pl-[0.6rem] text-sm font-normal text-gray-700 shadow-sm hover:bg-gray-50 focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2 focus:ring-offset-gray-100 focus:outline-none lg:pr-0"
+          aria-label="Sortierung"
+        >
           <span className="hidden lg:inline">Sortierung</span>
           <span className="lg:hidden">{searchOrderValues[searchOrder || 'desc'].icon}</span>
-          <ChevronDownIcon className="ml-0.5 mr-1 hidden w-[18px] lg:block" aria-hidden="true" />
+          <ChevronDownIcon className="mr-1 ml-0.5 hidden w-[18px] lg:block" aria-hidden="true" />
         </Menu.Button>
       </div>
 
@@ -39,7 +45,7 @@ export const SearchOrderDropdown = ({ searchOrder, setSearchOrder }: SearchOrder
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+        <Menu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none">
           <div className="py-1">
             {Object.entries(searchOrderValues).map(([key, values]) => {
               // When no searchOrder is given, we treat that as the default 'desc'
@@ -49,7 +55,7 @@ export const SearchOrderDropdown = ({ searchOrder, setSearchOrder }: SearchOrder
                 <Menu.Item key={key}>
                   <button
                     type="button"
-                    onClick={() => setSearchOrder(key === 'desc' ? null : key)}
+                    onClick={() => setSearchOrder(key === 'desc' ? null : (key as SearchOrder))}
                     disabled={selected}
                     className={clsx(
                       {

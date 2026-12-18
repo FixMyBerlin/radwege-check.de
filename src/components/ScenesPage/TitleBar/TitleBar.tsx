@@ -1,11 +1,9 @@
 import React from 'react'
-
 import logoBildmarkeMarkup from '~/components/assets/radwegecheck-logo-bildmarke.svg?raw'
 import { Link } from '~/components/Link'
 import { SpinnerOrText } from '~/components/Spinner'
 import { SvgInline } from '~/components/Svg/SvgInline'
 import { formatPercent } from '~/components/utils'
-
 import { ResultProps } from '../types'
 import { SearchOrderDropdown, SearchOrderDropdownProps } from './SearchOrderDropdown'
 
@@ -34,10 +32,10 @@ export const TitleBar = ({ results, searchOrder, setSearchOrder, mobileFacets }:
       </Link>
       {mobileFacets}
       <h1
-        className="relative flex justify-center text-center font-bold leading-none lg:mr-3 lg:justify-start lg:text-left"
+        className="relative flex justify-center text-center leading-none font-bold lg:mr-3 lg:justify-start lg:text-left"
         title={total > perPage ? `Die ersten ${perPage} Ergebnisse werden angezeigt.` : ''}
       >
-        <SpinnerOrText text={`${Number(total).toLocaleString()} Ergebnisse`} />
+        <SpinnerOrText text={`${Number(total).toLocaleString('de-DE')} Ergebnisse`} />
       </h1>
 
       <div className="flex items-center gap-2 lg:gap-3">

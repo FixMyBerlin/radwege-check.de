@@ -1,5 +1,4 @@
 import React from 'react'
-
 import bmdvUrl from './assets/bmdv-gefoerdert.png?url'
 
 export function LogoBmdv() {

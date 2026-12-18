@@ -1,6 +1,7 @@
 {
-  "extends": "astro/tsconfigs/base",
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
+    // Deviation: the Gatsby-era code base is not strict clean yet (~120 strictNullChecks errors).
     "strict": false,
     "verbatimModuleSyntax": false,
     "paths": {
@@ -8,19 +9,8 @@
     },
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "types": ["@testing-library/jest-dom"]
+    "types": ["bun-types", "web"]
   },
-  "include": [
-    ".astro/types.d.ts",
-    "src",
-    "__helpers__",
-    "__mocks__",
-    "astro.config.mjs",
-    "oxfmt.config.ts",
-    "oxlint.config.ts",
-    "vitest.config.ts",
-    "knip.config.ts",
-    "src/content.config.ts"
-  ],
+  "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["node_modules", "dist"]
 }

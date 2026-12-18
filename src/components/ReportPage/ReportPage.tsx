@@ -1,6 +1,5 @@
 import React from 'react'
 import { IntlProvider } from 'react-intl'
-
 import { LanguageSwitcher } from './components'
 import {
   SectionAbout,

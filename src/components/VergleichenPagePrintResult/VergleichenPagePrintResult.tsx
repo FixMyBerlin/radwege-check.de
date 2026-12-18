@@ -1,7 +1,5 @@
 import React from 'react'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { SceneImage } from '../ScenesPage'
 import { AggregationConfig } from '../ScenesPage/constants'
 import { ResultCells } from '../ScenesPage/Results/ResultCells'
@@ -29,7 +27,7 @@ export const VergleichenPagePrintResult = ({
   return (
     <section className="mb-16 break-inside-avoid-page">
       <div className="relative flex h-32 gap-5">
-        <div className="absolute left-1 top-1 rounded bg-white/50 px-1 text-xxs backdrop-blur">
+        <div className="absolute top-1 left-1 rounded bg-white/50 px-1 text-xxs backdrop-blur">
           ID #{scene.sceneId}
         </div>
         <SceneImage

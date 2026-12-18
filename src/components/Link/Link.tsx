@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { stashBookmarksForNavigation, stashShowBackForNavigation } from '~/lib/navigation-handoff'
-
 import { isDev, trackEvent } from '../utils'
 
 type Props = {
@@ -25,12 +23,12 @@ const linkSharedStyles = 'underline underline-offset-2'
 
 export const linkStyles = clsx(
   linkSharedStyles,
-  'decoration-2 decoration-brand-yellow hover:text-yellow-800 hover:decoration-yellow-500',
+  'decoration-brand-yellow decoration-2 hover:text-yellow-800 hover:decoration-yellow-500',
 )
 
 const linkStylesInverted = clsx(
   linkSharedStyles,
-  'decoration-1 text-stone-50 decoration-stone-400 hover:text-white hover:decoration-white',
+  'text-stone-50 decoration-stone-400 decoration-1 hover:text-white hover:decoration-white',
 )
 
 export const buttonStyles =

@@ -1,11 +1,9 @@
 import clsx from 'clsx'
 import React from 'react'
 import { renderToString } from 'react-dom/server'
-
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
 import { SvgInline } from '~/components/Svg/SvgInline'
 import { isDev } from '~/components/utils'
-
 import bikeIconMarkup from '../../../Results/ResultNumbers/assets/bike-icon.svg?raw'
 import type { ResultBucketProps } from '../../../types'
 import { useResults } from './useResults'
@@ -62,7 +60,7 @@ export const ButtonMultiChoice = ({
             !showAsList,
         },
         {
-          'border border-transparent border-r-gray-300 transition-colors last:border-r-transparent group-hover:border-gray-300 group-hover:border-r-transparent group-hover:last:border-r-gray-300':
+          'border border-transparent border-r-gray-300 transition-colors group-hover:border-gray-300 group-hover:border-r-transparent last:border-r-transparent group-hover:last:border-r-gray-300':
             !showAsList,
         },
         'silbentrennung',
@@ -108,7 +106,7 @@ export const ButtonMultiChoice = ({
           'h-4 w-4 rounded',
           { 'mr-1': showAsList },
           {
-            'cursor-pointer border-gray-300 text-brand-yellow focus:outline-none focus:ring-brand-light-yellow focus:ring-offset-0':
+            'cursor-pointer border-gray-300 text-brand-yellow focus:ring-brand-light-yellow focus:ring-offset-0 focus:outline-none':
               uiCanpress,
           },
           { 'cursor-not-allowed': !uiCanpress },

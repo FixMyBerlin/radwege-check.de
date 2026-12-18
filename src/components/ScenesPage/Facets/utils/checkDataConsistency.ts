@@ -1,5 +1,4 @@
 import { isProduction } from '~/components/utils'
-
 import { getExperimentDataState } from '../../store'
 
 type Props = {

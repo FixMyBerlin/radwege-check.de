@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { ScenePrimaryProps, SceneSecondaryProps } from '../../../types'
 import bikeIconMarkup from '../assets/bike-icon.svg?raw'
 import carIconMarkup from '../assets/car-icon.svg?raw'
@@ -46,18 +44,18 @@ export const Table = ({
           <th>
             <span className="sr-only">Kategorie</span>
           </th>
-          <th className="border-b border-stone-200 pb-0.5 pr-2 text-center align-bottom">
+          <th className="border-b border-stone-200 pr-2 pb-0.5 text-center align-bottom">
             <span className="sr-only">Perspektive Fahrrad</span>
             <SvgInline src={bikeIconMarkup} className="inline h-4 w-auto" aria-hidden />
           </th>
           {showPedestrianColumn && (
-            <th className="border-b border-stone-200 pb-0.5 pr-2 text-center align-bottom">
+            <th className="border-b border-stone-200 pr-2 pb-0.5 text-center align-bottom">
               <span className="sr-only">Perspektive Fußgänger</span>
               <SvgInline src={pedestrianIconMarkup} className="inline h-4 w-auto" aria-hidden />
             </th>
           )}
           {showCarColumn && (
-            <th className="border-b border-stone-200 pb-0.5 pr-2 text-center align-bottom">
+            <th className="border-b border-stone-200 pr-2 pb-0.5 text-center align-bottom">
               <span className="sr-only">Perspektive Auto</span>
               <SvgInline src={carIconMarkup} className="inline h-auto w-6" aria-hidden />
             </th>
@@ -75,7 +73,7 @@ export const Table = ({
               )}
             >
               <th
-                className={clsx('text-left font-semi font-semibold leading-3', {
+                className={clsx('text-left font-semi leading-3 font-semibold', {
                   'pt-2': values.divideTop,
                 })}
               >

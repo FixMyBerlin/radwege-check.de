@@ -1,14 +1,10 @@
 /**
- * Netlify deploy previews / branch builds should stay out of search indexes.
- * Evaluated at build time in Astro frontmatter (Node); matches prior react-helmet behaviour.
+ * Netlify deploy previews and branch deploys stay out of search indexes.
+ * Build time only (Astro frontmatter); `CONTEXT` is set by Netlify.
+ * @see https://docs.netlify.com/configure-builds/environment-variables/#build-metadata
  */
 export function netlifyNonProductionNoindex(): boolean {
-  if (import.meta.env.DEV) {
-    return true
-  }
-  if (typeof process === 'undefined' || !process.env) {
-    return false
-  }
+  if (import.meta.env.DEV) return true
   const { NETLIFY, CONTEXT } = process.env
-  return NETLIFY === 'true' && CONTEXT != null && CONTEXT !== 'production'
+  return NETLIFY === 'true' && CONTEXT !== undefined && CONTEXT !== 'production'
 }

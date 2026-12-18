@@ -1,9 +1,7 @@
 import { MinusCircleIcon, PlusCircleIcon } from '@heroicons/react/24/outline'
 import React from 'react'
-
 import { ScenePrimaryProps, SceneSecondaryProps } from '~/components/ScenesPage/types'
 import { fullUrl, trackContentInteraction } from '~/components/utils'
-
 import { ShowTableProps } from '../../Results'
 
 type Props = {

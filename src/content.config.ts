@@ -1,37 +1,26 @@
 import { file } from 'astro/loaders'
 import { z } from 'astro/zod'
 import { defineCollection } from 'astro:content'
-import { parse } from 'csv-parse/sync'
+import { parseScenesCsv } from './lib/scenes-csv'
 
 const sceneRowSchema = z
   .object({
     id: z.string(),
     sceneId: z.string(),
+    path: z.string(),
   })
   .passthrough()
 
-function parseScenesCsv(text: string) {
-  const rows = parse(text, {
-    columns: true,
-    skip_empty_lines: true,
-    relax_column_count: true,
-  }) as Record<string, string>[]
-  return rows.map((row) => ({
-    id: String(row.sceneId ?? row.sceneIdCar ?? ''),
-    ...row,
-  }))
-}
-
 const scenesPrimary = defineCollection({
   loader: file('src/scenes/scenes_primary.csv', {
-    parser: (text) => parseScenesCsv(text),
+    parser: (text) => parseScenesCsv(text, 'primary'),
   }),
   schema: sceneRowSchema,
 })
 
 const scenesSecondary = defineCollection({
   loader: file('src/scenes/scenes_secondary.csv', {
-    parser: (text) => parseScenesCsv(text),
+    parser: (text) => parseScenesCsv(text, 'secondary'),
   }),
   schema: sceneRowSchema,
 })

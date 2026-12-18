@@ -6,6 +6,6 @@ import { DatenschutzRoute } from '../components/routes/DatenschutzRoute'
 
 <BaseLayout seo={{ noindex: true, title: 'Radwege-Check | Datenschutz' }}>
   <ArticlePageLayout host={Astro.url.host}>
-    <DatenschutzRoute client:only="react" />
+    <DatenschutzRoute />
   </ArticlePageLayout>
 </BaseLayout>

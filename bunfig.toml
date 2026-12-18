@@ -1,4 +1,15 @@
-# Supply-chain posture: skip registry versions published within the last N seconds (5 days).
-# If `bun install --frozen-lockfile` fails on a hot package, add it under [install] minimumReleaseAgeExcludes.
+# Local/dev install config. Netlify uses bunfig.netlify.toml via BUN_FLAGS (see netlify.toml).
+# @see https://bun.com/docs/runtime/bunfig#install-minimumreleaseage
 [install]
-minimumReleaseAge = 432000
+minimumReleaseAge = 432000 # 5 days (5 × 24 × 60 × 60 seconds)
+minimumReleaseAgeExcludes = [
+  "typescript",
+  "@typescript/typescript-darwin-arm64",
+  "@typescript/typescript-linux-x64",
+]
+
+# Global virtual store — install once, link everywhere (requires isolated linker). Local/dev only.
+# Reinstall after changing linker/store: rm -rf node_modules && bun install
+# @see https://bun.com/docs/pm/global-store
+linker = "isolated"
+globalStore = true

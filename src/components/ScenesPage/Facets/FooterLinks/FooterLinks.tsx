@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { footerLegalLinks } from '~/components/Layout/Footer/const/footerLinks.const'
 import { Link } from '~/components/Link'
 

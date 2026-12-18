@@ -1,15 +1,13 @@
 import React from 'react'
 import { FormattedDate, FormattedMessage } from 'react-intl'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { Headline } from '../components'
 import authorIconMarkup from './assets/author-icon.svg?raw'
 
 export function SectionHeader() {
   return (
     <section>
-      <p className="font-light uppercase leading-5 tracking-widest">
+      <p className="leading-5 font-light tracking-widest uppercase">
         <FormattedMessage id="article.kicker" />
       </p>
 
@@ -18,9 +16,9 @@ export function SectionHeader() {
       </Headline>
 
       <p>
-        <div className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-yellow">
+        <span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-yellow">
           <SvgInline src={authorIconMarkup} className="h-5 w-5 text-stone-800" aria-hidden />{' '}
-        </div>
+        </span>
         <FormattedDate value={new Date('2020-06-06')} />{' '}
         <FormattedMessage id="article.attribution" /> |{' '}
         <strong>

@@ -1,7 +1,5 @@
 import React from 'react'
-
 import type { SiteLocation } from '~/lib/site-location'
-
 import { EnglishLanguageButton, EnglishLanguageModal } from './EnglishLanguage'
 import { TailwindResponsiveHelper } from './TailwindResponsiveHelper'
 

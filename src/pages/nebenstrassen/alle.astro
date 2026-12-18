@@ -5,10 +5,7 @@ import { getCollection } from 'astro:content'
 import { NebenstrassenAlleRoute } from '../../components/routes/NebenstrassenAlleRoute'
 
 const secondary = await getCollection('scenesSecondary')
-const rawScenes = secondary.map((e) => ({
-  node: e.data as Record<string, unknown>,
-}))
-const totalResults = Number(secondary.length).toLocaleString()
+const totalResults = Number(secondary.length).toLocaleString('de-DE')
 ---
 
 <BaseLayout
@@ -21,6 +18,6 @@ const totalResults = Number(secondary.length).toLocaleString()
   }}
 >
   <ArticlePageLayout host={Astro.url.host} maxWidthClass="max-w-full lg:mx-5" prose={false}>
-    <NebenstrassenAlleRoute client:only="react" rawScenes={rawScenes} />
+    <NebenstrassenAlleRoute />
   </ArticlePageLayout>
 </BaseLayout>

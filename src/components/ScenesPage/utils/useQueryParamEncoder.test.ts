@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest'
-
 import { aggregationConfigPrimary } from '../constants'
 import { decodeFilter } from './useQueryParamEncoder'
 
@@ -113,5 +112,18 @@ describe('decodeFilter()', () => {
   it('broken url: return empty object input is invalid but formatted fine', () => {
     const resultSafe = decodeFilter('INVALID:INVALID', aggregationConfig)
     expect(resultSafe).toStrictEqual({})
+  })
+
+  it('ignores keys that exist on Object.prototype', () => {
+    const resultSafe = decodeFilter(
+      'constructor:car_lanes|__proto__:x|toString:y',
+      aggregationConfig,
+    )
+    expect(resultSafe).toEqual({})
+  })
+
+  it('drops values that belong to another key', () => {
+    const resultSafe = decodeFilter('bicycleLaneSurface:car_lanes', aggregationConfig)
+    expect(resultSafe).toEqual({})
   })
 })

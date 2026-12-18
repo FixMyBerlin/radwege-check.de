@@ -1,16 +1,9 @@
-import React, { useLayoutEffect } from 'react'
-
+import { scenesPrimary } from 'virtual:scenes-primary'
 import { ScenesExportPage } from '~/components/ScenesExportPage'
-import { getExperimentDataActions } from '~/components/ScenesPage/store'
+import { useInitExperiment } from '~/components/ScenesPage/store'
 
-type Props = {
-  rawScenes: { node: Record<string, unknown> }[]
-}
+export const HauptstrassenExportRoute = () => {
+  useInitExperiment('primary')
 
-export const HauptstrassenExportRoute = ({ rawScenes }: Props) => {
-  useLayoutEffect(() => {
-    getExperimentDataActions().setExperimentTextKey('primary')
-  }, [])
-
-  return <ScenesExportPage experimentTextKey="primary" rawScenes={rawScenes} />
+  return <ScenesExportPage experimentTextKey="primary" scenes={scenesPrimary} />
 }

@@ -1,10 +1,8 @@
 import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
 import React from 'react'
-
 import { TranslationMissing } from '~/components/TextHelper'
 import { formatMeter, isDev } from '~/components/utils'
-
 import { AggregationConfig } from '../../constants'
 import { Icons } from '../../Facets/FacetsButtons'
 import { ScenePrimaryProps, SceneSecondaryProps } from '../../types'
@@ -47,7 +45,7 @@ export const ResultCell = ({
     <section
       title={isDev ? `${keyName}: ${scene[keyName]}` : ''}
       className={clsx(
-        'break-before-avoid border-b py-2 print:py-1 lg:py-3.5',
+        'break-before-avoid border-b py-2 lg:py-3.5 print:py-1',
         { 'hover:bg-stone-50': showHover },
         groupEndIndicator
           ? 'border-dashed border-stone-300 print:border-dotted print:border-stone-200'
@@ -103,7 +101,7 @@ export const ResultCell = ({
           ))}
 
         {showIcon && scene[keyName] !== 'none' && (
-          <span className="absolute right-1 top-0 text-xxs">
+          <span className="absolute top-0 right-1 text-xxs">
             <Icons forValue={scene[keyName]} className="scale-75" />
           </span>
         )}

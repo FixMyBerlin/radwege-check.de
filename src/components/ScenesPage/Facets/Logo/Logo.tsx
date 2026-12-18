@@ -1,5 +1,4 @@
 import React from 'react'
-
 import logoMarkup from '~/components/assets/radwegecheck-logo.svg?raw'
 import { Link } from '~/components/Link'
 import { SvgInline } from '~/components/Svg/SvgInline'
@@ -20,7 +19,7 @@ export const Logo = ({ visible }: Props) => {
     >
       <SvgInline
         src={logoMarkup}
-        className="h-8 w-auto hover:text-yellow-900 "
+        className="h-8 w-auto hover:text-yellow-900"
         alt="Radwege-Check"
       />
     </Link>

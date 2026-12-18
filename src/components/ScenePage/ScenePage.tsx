@@ -1,9 +1,7 @@
 import { InformationCircleIcon } from '@heroicons/react/24/outline'
 import React, { useEffect } from 'react'
-
 import logoMarkup from '~/components/assets/radwegecheck-logo.svg?raw'
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { Link, PrintButton } from '../Link'
 import { Popover } from '../Popover'
 import { SceneImage } from '../ScenesPage'
@@ -16,28 +14,30 @@ import { fullUrl, trackContentImpression } from '../utils'
 
 type Props = {
   scene: ScenePrimaryProps | SceneSecondaryProps
-  pagePath: string
 }
 
-export const ScenePage = ({ scene, pagePath: _pagePath }: Props) => {
+export const ScenePage = ({ scene }: Props) => {
   const experimentTextKey = useExperimentTextKeyState()
   const aggregationConfig = useExperimentAggregationConfig()
 
   const categoryTranslation = experimentTextKey === 'primary' ? 'Hauptstrasse' : 'Nebenstrasse'
 
-  useEffect(() => {
-    trackContentImpression({
-      id: scene.sceneId,
-      representation: 'details page',
-      url: fullUrl(scene.path),
-    })
-  }, [])
+  useEffect(
+    function trackImpression() {
+      trackContentImpression({
+        id: scene.sceneId,
+        representation: 'details page',
+        url: fullUrl(scene.path),
+      })
+    },
+    [scene.sceneId, scene.path],
+  )
 
   return (
     <>
-      <div className="mb-40 items-center bg-white p-3 print:mb-0 print:p-0 lg:flex lg:flex-col lg:px-0 lg:py-6">
-        <div className="mb-5 flex w-full max-w-7xl items-start gap-4 print:mt-3 lg:grid lg:grid-cols-4 lg:gap-6">
-          <div className="mt-1 lg:ml-5 lg:mt-0">
+      <div className="mb-40 items-center bg-white p-3 lg:flex lg:flex-col lg:px-0 lg:py-6 print:mb-0 print:p-0">
+        <div className="mb-5 flex w-full max-w-7xl items-start gap-4 lg:grid lg:grid-cols-4 lg:gap-6 print:mt-3">
+          <div className="mt-1 lg:mt-0 lg:ml-5">
             <Link
               to="/"
               classNameOverwrite="block h-10 w-10 overflow-hidden lg:overflow-visible lg:w-full print:hidden"
@@ -51,18 +51,18 @@ export const ScenePage = ({ scene, pagePath: _pagePath }: Props) => {
               alt="Radwege-Check"
             />
           </div>
-          <h1 className="silbentrennung w-full text-2xl print:text-xl lg:col-span-3 lg:h-14 lg:pr-40">
+          <h1 className="silbentrennung w-full text-2xl lg:col-span-3 lg:h-14 lg:pr-40 print:text-xl">
             {titleScene(scene)}
           </h1>
         </div>
 
-        <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 print:hidden">
+        <div className="fixed right-5 bottom-5 z-50 flex flex-col gap-2 print:hidden">
           <PrintButton />
         </div>
 
         <div className="flex max-w-7xl flex-col gap-6 lg:grid lg:grid-cols-4">
           <div className="order-3 break-before-all lg:order-none">
-            <p className="px-6 pb-3 pt-0 print:hidden">
+            <p className="px-6 pt-0 pb-3 print:hidden">
               <strong className="text-xxs font-semibold">Straßenklasse</strong>
               <br />
               {categoryTranslation}
@@ -76,8 +76,9 @@ export const ScenePage = ({ scene, pagePath: _pagePath }: Props) => {
             <SceneImage
               sceneId={scene.sceneId}
               className="mb-5 h-96 w-full rounded object-cover object-bottom print:mb-3"
+              priority
             />
-            <div className="grid grid-cols-2 gap-5 text-xs print:hidden lg:text-base">
+            <div className="grid grid-cols-2 gap-5 text-xs lg:text-base print:hidden">
               {'sceneIdPedestrian' in scene && scene.sceneIdPedestrian ? (
                 <figure>
                   <figcaption className="mb-0.5 font-normal">
@@ -109,7 +110,7 @@ export const ScenePage = ({ scene, pagePath: _pagePath }: Props) => {
             </div>
           </div>
 
-          <div className="order-2 flex h-96 flex-col print:h-auto lg:order-none">
+          <div className="order-2 flex h-96 flex-col lg:order-none print:h-auto">
             <div className="flex items-center">
               Durchschnittliche Bewertungen dieser Szene zur subjektiven Sicherheit.{' '}
               <Popover

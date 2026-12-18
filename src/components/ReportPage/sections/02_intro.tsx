@@ -1,10 +1,8 @@
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
-
 import { FeelSafe } from '~/components/charts'
 import { Link } from '~/components/Link'
 import { SceneImage } from '~/components/ScenesPage/SceneImage'
-
 import { ButtonWrapper, Headline, Image, TwoImagesWrapper } from '../components'
 
 export function SectionIntroduction() {
@@ -39,7 +37,7 @@ export function SectionIntroduction() {
             sceneId="MS_C_573"
             alt="Fahrradperspektive auf breiten Radweg mit grüner Oberfläche und Trennung zur Fahrbahn durch Blumenkübel"
             lazy
-            className="mb-1 mt-0"
+            className="mt-0 mb-1"
           />
         </Image>
         <Image
@@ -50,7 +48,7 @@ export function SectionIntroduction() {
             sceneId="MS_A_570"
             alt="Autoperspektive auf vorigen Radweg"
             lazy
-            className="mb-1 mt-0"
+            className="mt-0 mb-1"
           />
         </Image>
       </TwoImagesWrapper>

@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { useExperimentAggregationConfig } from '../store'
 import { ResultProps } from '../types'
 import { ExperimentSwitcher } from './ExperimentSwitcher'
@@ -50,7 +49,7 @@ export const Facets = ({
         <ExperimentSwitcher />
       </div>
 
-      <div className={clsx('z-0 mb-4 bg-gray-200 px-3 pb-1 pt-5 shadow-md')}>
+      <div className={clsx('z-0 mb-4 bg-gray-200 px-3 pt-5 pb-1 shadow-md')}>
         <h1 className="sr-only">Ergebnisse filtern</h1>
 
         <PresetDropdown handlePresetClick={handlePresetClick} />

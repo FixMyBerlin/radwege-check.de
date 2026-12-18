@@ -1,13 +1,11 @@
 import clsx from 'clsx'
 import React, { useEffect, useState } from 'react'
-
 import { Link } from '~/components/Link'
 import { SvgInline } from '~/components/Svg/SvgInline'
 import { fullUrl, trackContentImpression } from '~/components/utils'
-
 import type { AggregationConfig } from '../../constants'
 import { SceneImage } from '../../SceneImage'
-import { useBookmarkActions } from '../../store'
+import { useBookmarkActions, useIsBookmarked } from '../../store'
 import { ScenePrimaryProps, SceneSecondaryProps, SearchOptionProps } from '../../types'
 import { titleScene } from '../../utils/titleScenes'
 import { ResultCells } from '../ResultCells'
@@ -36,22 +34,25 @@ export const ResultColumn = ({
   const [sceneImage, setSceneImage] = useState(scene.sceneId)
   const handleImageChange = (sceneId: string) => setSceneImage(sceneId)
 
-  const { toggleBookmark, isInBookmarks } = useBookmarkActions()
+  const { toggleBookmark } = useBookmarkActions()
+  const isBookmarked = useIsBookmarked(scene.sceneId)
 
   const safeZoneForIosSafariNavigationBar = 'mb-[40rem] lg:mb-0'
 
   const ref = React.useRef<HTMLElement>(null)
 
   const isInViewport = useIntersection(ref, '-200px')
-  useEffect(() => {
-    if (!isInViewport) return
-
-    trackContentImpression({
-      id: scene.sceneId,
-      representation: 'result column',
-      url: fullUrl(scene.path),
-    })
-  }, [isInViewport])
+  useEffect(
+    function trackImpressionWhenVisible() {
+      if (!isInViewport) return
+      trackContentImpression({
+        id: scene.sceneId,
+        representation: 'result column',
+        url: fullUrl(scene.path),
+      })
+    },
+    [isInViewport, scene.sceneId, scene.path],
+  )
 
   return (
     <article
@@ -70,12 +71,14 @@ export const ResultColumn = ({
           <button
             type="button"
             onClick={() => toggleBookmark(scene.sceneId)}
+            aria-pressed={isBookmarked}
+            aria-label="Szene zum Vergleich merken"
             className="group flex w-full cursor-pointer items-center justify-center p-2"
           >
             <div
               className={clsx(
                 'flex h-8 w-8 items-center justify-center rounded-full border-2 border-brand-yellow p-[0.4rem] group-hover:bg-yellow-400',
-                isInBookmarks(scene.sceneId) ? 'bg-brand-yellow' : 'bg-white',
+                isBookmarked ? 'bg-brand-yellow' : 'bg-white',
               )}
             >
               <SvgInline src={PinIconMarkup} className="h-4 w-4" aria-hidden />
@@ -89,7 +92,8 @@ export const ResultColumn = ({
           <SceneImage
             sceneId={sceneImage}
             className="h-36 w-full object-cover object-bottom"
-            lazy={index > 10}
+            lazy={index > 5}
+            priority={index === 0}
           />
         </Link>
       </section>

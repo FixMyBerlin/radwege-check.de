@@ -26,7 +26,7 @@ export const buttonClassNames = ({
       'flex w-full flex-col items-center justify-start gap-1 px-1 py-1 text-center': !showAsList,
     },
     {
-      'border border-transparent border-r-gray-300 last:border-r-transparent group-hover:border-gray-300 group-hover:last:border-r-gray-300 transition-colors':
+      'border border-transparent border-r-gray-300 transition-colors group-hover:border-gray-300 last:border-r-transparent group-hover:last:border-r-gray-300':
         !showAsList,
     },
     'silbentrennung',
@@ -41,7 +41,7 @@ export const buttonClassNames = ({
     'h-4 w-4',
     { 'mr-1': showAsList },
     {
-      'cursor-pointer border-gray-300 text-brand-yellow focus:outline-none focus:ring-brand-light-yellow focus:ring-offset-0':
+      'cursor-pointer border-gray-300 text-brand-yellow focus:ring-brand-light-yellow focus:ring-offset-0 focus:outline-none':
         uiCanpress,
     },
     { 'cursor-not-allowed': !uiCanpress },

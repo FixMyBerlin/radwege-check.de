@@ -1,9 +1,7 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { ScenePrimaryProps, SceneSecondaryProps } from '~/components/ScenesPage/types'
 import { formatNumber } from '~/components/utils'
-
 import { BarChart } from './BarChart'
 
 type Props = {
@@ -42,7 +40,7 @@ export const BarChartAndHeadline = ({
         {icon}
         <strong
           className={clsx(
-            'whitespace-nowrap font-semi tracking-tight',
+            'font-semi tracking-tight whitespace-nowrap',
             mainBarChart ? 'text-2xl font-semibold' : 'text-lg font-medium',
           )}
           dangerouslySetInnerHTML={{

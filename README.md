@@ -9,11 +9,21 @@ If you find any bugs, feel free to open an issue.
 
 ## Develop
 
-- Use asdf or nvm to install NodeJS
-- Use `npm run` to see a list of commands like `npm run start`
-- Use `npm run mobile` to test the side with your mobile phone; more at https://github.com/gatsbyjs/gatsby/issues/5801
-- Use `npm run profile` to allow using the react dev tools profiling ([more](https://reactjs.org/blog/2018/09/10/introducing-the-react-profiler.html))
-- Linting is **oxlint** (`bun run lint`), with React Compiler rules via `eslint-plugin-react-compiler` in `oxlint.config.ts` (the ESLint CLI is not used)
+The site is a static [Astro](https://astro.build) site with React islands, built with [Bun](https://bun.sh).
+
+- Install [Bun](https://bun.sh) (version in `package.json` → `packageManager`) and Node (version in `.nvmrc`).
+- `bun install`
+- `bun run dev` starts the dev server; `bun run build` and `bun run preview` test the production build.
+- `bun run check` runs type check, lint, format and tests. The Git pre-push hook runs `bun run check-pre-push`.
+- `bun run update-packages-minor` updates dependencies; `bunfig.toml` only installs releases older than 5 days.
+
+### Data
+
+The scenes come from the CSV files in `src/scenes/`. `src/content.config.ts` turns them into one page per scene, `src/lib/vite-plugin-scenes.ts` into the `virtual:scenes-primary` / `virtual:scenes-secondary` modules that the filter pages load in the browser.
+
+### Deploy
+
+Netlify builds every push (`netlify.toml`). `main` is production, other branches and pull requests get preview deploys with `noindex`.
 
 ### Test the translation modal
 
@@ -29,7 +39,7 @@ To test this, you can setup a custom `.test` domain locally:
   127.0.0.1 radwege-check.test
   127.0.0.1 bikelane-safetycheck.test
   ```
-- `open http://bikelane-safetycheck.test:8000/` for testing
+- `bun run dev -- --host` and open `http://bikelane-safetycheck.test:4321/`
 
 ## License
 
@@ -38,7 +48,6 @@ It contains dependencies which have different Licenses, see [`package.json`](./p
 
 ## Thanks
 
-- This site is build using [Gatsby](https://www.gatsbyjs.com/) which allows us to manage our data in a convenient way in a spreadsheet, export as CSV and generate static content based on this.
-- We used a [Gatsby starter](https://github.com/jpedroschmitz/gatsby-starter-ts) by João Pedro Schmitz.
+- This site is built with [Astro](https://astro.build), which lets us manage our data in a spreadsheet, export it as CSV and generate static pages from it. Earlier versions were built with [Gatsby](https://www.gatsbyjs.com/).
 - The search filtering is provided [ItemsJS](https://github.com/itemsapi/itemsjs) which allows us to provide advanded filtering right in the browser.
 - We rely heavily on [Tailwind CSS](https://tailwindcss.com/), [Tailwind UI](https://tailwindui.com/) and [Headless UI](https://headlessui.dev/).

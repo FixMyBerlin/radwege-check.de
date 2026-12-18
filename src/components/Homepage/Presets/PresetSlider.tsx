@@ -2,9 +2,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
 import useEmblaCarousel from 'embla-carousel-react'
 import React, { useEffect, useState } from 'react'
-
 import { SceneCategory } from '~/components/ScenesPage/types'
-
 import { PresetsScenes } from '../../ScenesPage/constants'
 import { PresetSliderSlide } from './PresetSliderSlide'
 
@@ -34,18 +32,17 @@ export const PresetSlider = ({ sceneCategory, slides, className }: Props) => {
       // TODO: Make user we stopp scrolling earlier, once the lat element is in view. See 16a9ccb.
       setNextBtnEnabled(emblaApi.canScrollNext())
     }
-    emblaApi.on('select', onSelect)
+    emblaApi.on('select', onSelect).on('reInit', onSelect)
     onSelect()
     return () => {
-      emblaApi.off('select', onSelect)
+      emblaApi.off('select', onSelect).off('reInit', onSelect)
     }
   }, [emblaApi])
 
   useEffect(() => {
     if (!emblaApi) return
+    // Fires 'reInit', which updates the prev/next buttons (see above).
     emblaApi.reInit({ startIndex: 0 })
-    setPrevBtnEnabled(emblaApi.canScrollPrev())
-    setNextBtnEnabled(emblaApi.canScrollNext())
   }, [emblaApi, slides])
 
   const slideEntries = Object.entries(slides)
@@ -78,6 +75,7 @@ export const PresetSlider = ({ sceneCategory, slides, className }: Props) => {
         )}
         disabled={!prevBtnEnabled}
         onClick={() => emblaApi?.scrollPrev()}
+        aria-label="Vorherige Beispiele"
       >
         <ChevronLeftIcon className="h-8 w-8" />
       </button>
@@ -91,6 +89,7 @@ export const PresetSlider = ({ sceneCategory, slides, className }: Props) => {
         )}
         disabled={!nextBtnEnabled}
         onClick={() => emblaApi?.scrollNext()}
+        aria-label="Weitere Beispiele"
       >
         <ChevronRightIcon className="h-8 w-8" />
       </button>

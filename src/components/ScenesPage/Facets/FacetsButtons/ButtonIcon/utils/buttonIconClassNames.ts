@@ -7,7 +7,7 @@ type Props = {
 
 export const buttonIconClassNames = ({ uiSelected, uiCanpress }: Props) => {
   const buttonClasses = clsx(
-    'h-8 grow border-r border-gray-300 last:border-r-0 justify-center inline-flex items-center text-xxs font-semibold uppercase font-medium leading-4 min-w-[2rem]',
+    'inline-flex h-8 min-w-[2rem] grow items-center justify-center border-r border-gray-300 text-xxs leading-4 font-medium font-semibold uppercase last:border-r-0',
     {
       'cursor-pointer hover:bg-yellow-50': uiCanpress,
     },

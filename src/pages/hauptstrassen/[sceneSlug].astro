@@ -1,35 +1,32 @@
 ---
+import type { CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import SiteChrome from '../../layouts/SiteChrome.astro'
-import { getCollection, getEntry } from 'astro:content'
 import { HauptstrassenSceneRoute } from '../../components/routes/HauptstrassenSceneRoute'
 import { cleanupCsvData } from '../../components/ScenesPage/utils/cleanupCsvData'
 import type { ScenePrimaryProps } from '../../components/ScenesPage/types'
 import { seoForSceneDetailPage } from '../../lib/build-scene-seo'
+import { sceneSlug } from '../../lib/scene-path'
+import { pickSceneFields } from '../../lib/scenes-csv'
 
 export async function getStaticPaths() {
   const scenes = await getCollection('scenesPrimary')
-  return scenes.map((e) => ({
-    params: { sceneId: String(e.data.sceneId) },
+  return scenes.map((entry) => ({
+    params: { sceneSlug: sceneSlug(String(entry.data.sceneId)) },
+    props: { entry },
   }))
 }
 
-const sceneId = Astro.params.sceneId
-if (!sceneId) return Astro.redirect('/404')
+type Props = { entry: CollectionEntry<'scenesPrimary'> }
+const { entry } = Astro.props
 
-const entry = await getEntry('scenesPrimary', sceneId)
-if (!entry) return Astro.redirect('/404')
-
-const cleaned = cleanupCsvData([entry.data as Record<string, unknown>])[0]
-const scene = {
-  ...cleaned,
-  path: `/hauptstrassen/${cleaned.sceneId}`,
-} as ScenePrimaryProps
+const scene = cleanupCsvData([pickSceneFields(entry.data, 'primary')])[0] as ScenePrimaryProps
 const seo = seoForSceneDetailPage(scene, 'primary')
 ---
 
 <BaseLayout seo={seo}>
   <SiteChrome host={Astro.url.host}>
-    <HauptstrassenSceneRoute client:only="react" pagePath={Astro.url.pathname} scene={scene} />
+    <HauptstrassenSceneRoute client:load scene={scene} />
   </SiteChrome>
 </BaseLayout>

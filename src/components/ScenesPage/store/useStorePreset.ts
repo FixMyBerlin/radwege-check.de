@@ -1,9 +1,9 @@
 import { create } from 'zustand'
-import { useStore } from 'zustand'
-
 import type { PresetsScenes } from '../constants'
+import { useStoreSsr } from './useStoreSsr'
 
-type StorePresetKey = null | string | 'custom'
+/** A key of `presets`, `'custom'` for a hand-made filter, or `null`. */
+type StorePresetKey = null | string
 
 type PresetState = {
   presets: PresetsScenes
@@ -26,10 +26,10 @@ const presetStore = create<StorePreset>((set) => ({
   },
 }))
 
-export const usePresetPresets = () => useStore(presetStore, (s) => s.presets)
+export const usePresetPresets = () => useStoreSsr(presetStore, (s) => s.presets)
 
-export const usePresetCurrentKey = () => useStore(presetStore, (s) => s.currentPresetKey)
+export const usePresetCurrentKey = () => useStoreSsr(presetStore, (s) => s.currentPresetKey)
 
-export const usePresetActions = () => useStore(presetStore, (s) => s.actions)
+export const usePresetActions = () => useStoreSsr(presetStore, (s) => s.actions)
 
 export const getPresetActions = () => presetStore.getState().actions

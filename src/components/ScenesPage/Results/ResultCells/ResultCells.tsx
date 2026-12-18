@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { AggregationConfig } from '../../constants'
 import { ScenePrimaryProps, SceneSecondaryProps, SearchOptionProps } from '../../types'
 import { ResultCell } from './ResultCell'

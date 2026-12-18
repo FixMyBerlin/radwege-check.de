@@ -1,5 +1,4 @@
 import { allowVerboseDebug } from '~/components/utils'
-
 import { ScenePrimaryProps } from '../../types'
 import {
   textBicycleLaneWidth,

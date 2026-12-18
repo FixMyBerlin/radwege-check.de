@@ -1,37 +1,21 @@
-import React, { useLayoutEffect, useState } from 'react'
-
+import React, { useState } from 'react'
 import { Link, linkStyles } from '../Link'
 import { SceneImage } from '../ScenesPage'
 import { useAggregationConfig } from '../ScenesPage/hooks'
-import { getExperimentDataActions } from '../ScenesPage/store'
-import { cleanupCsvData } from '../ScenesPage/utils'
+import type { ScenePrimaryProps, SceneSecondaryProps } from '../ScenesPage/types'
 import { titleScene } from '../ScenesPage/utils/titleScenes'
 
 type Props = {
-  rawScenes: any
+  scenes: ScenePrimaryProps[] | SceneSecondaryProps[]
   experimentTextKey: 'primary' | 'secondary'
 }
 
-export const ScenesExportPage = ({ rawScenes, experimentTextKey }: Props) => {
+export const ScenesExportPage = ({ scenes: allScenes, experimentTextKey }: Props) => {
   const [translateResults, setTranslateResults] = useState(false)
 
-  useLayoutEffect(() => {
-    getExperimentDataActions().setExperimentTextKey(experimentTextKey)
-  }, [experimentTextKey])
+  const scenes = [...allScenes].sort((a, b) => a.voteScore - b.voteScore)
 
-  const flattened = rawScenes.map((list: any) =>
-    list && typeof list === 'object' && 'node' in list ? list.node : list,
-  )
-  const clean = cleanupCsvData(flattened)
-  const base = experimentTextKey === 'primary' ? '/hauptstrassen' : '/nebenstrassen'
-  const scenes = clean
-    .sort((a, b) => a.voteScore - b.voteScore)
-    .map((s) => ({
-      ...s,
-      path: `${base}/${s.sceneId}`,
-    }))
-
-  const totalResults = Number(scenes.length).toLocaleString()
+  const totalResults = Number(scenes.length).toLocaleString('de-DE')
 
   const categoryTranslation = experimentTextKey === 'primary' ? 'Hauptstrassen' : 'Nebenstrassen'
   const otherCategoryTranslation =
@@ -65,13 +49,13 @@ export const ScenesExportPage = ({ rawScenes, experimentTextKey }: Props) => {
       <div className="mt-8 flow-root">
         <div className="-mx-4 -my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="inline-block min-w-full py-2 align-middle sm:px-6 lg:px-8">
-            <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+            <div className="overflow-hidden shadow ring-1 ring-black/5 sm:rounded-lg">
               <table className="min-w-full divide-y divide-gray-300">
                 <thead className="bg-gray-50">
                   <tr>
                     <th
                       scope="col"
-                      className="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6"
+                      className="py-3.5 pr-3 pl-4 text-left text-sm font-semibold text-gray-900 sm:pl-6"
                     >
                       Szenentitel
                     </th>
@@ -102,14 +86,15 @@ export const ScenesExportPage = ({ rawScenes, experimentTextKey }: Props) => {
                 <tbody className="divide-y divide-gray-200 bg-white">
                   {scenes.map((scene) => (
                     <tr key={scene.sceneId}>
-                      <th className="min-w-[20rem] py-4 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
+                      <th className="min-w-[20rem] py-4 pr-3 pl-4 text-left text-sm font-semibold text-gray-900 sm:pl-6">
                         <Link to={scene.path}>{titleScene(scene, { experimentTextKey })}</Link>
                       </th>
 
-                      <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <td className="px-3 py-4 text-sm whitespace-nowrap text-gray-500">
                         <SceneImage
                           sceneId={scene.sceneId}
-                          className="h-12 rounded object-cover object-bottom"
+                          className="h-12 w-auto rounded object-cover object-bottom"
+                          lazy
                         />
                       </td>
 
@@ -125,7 +110,7 @@ export const ScenesExportPage = ({ rawScenes, experimentTextKey }: Props) => {
 
                         return (
                           <td key={field} className="px-3 py-4 text-sm text-gray-500">
-                            {isNumber ? value.toLocaleString() : displayValue}
+                            {isNumber ? value.toLocaleString('de-DE') : displayValue}
                           </td>
                         )
                       })}

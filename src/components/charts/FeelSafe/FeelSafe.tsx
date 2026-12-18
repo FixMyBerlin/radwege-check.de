@@ -1,8 +1,6 @@
 import React from 'react'
 import { IntlProvider } from 'react-intl'
-
 import de from '~/components/ReportPage/translations/de.json'
-
 import type { FeelSafeProps } from './IntlWrappedFeelSafe'
 import { IntlWrappedFeelSafe } from './IntlWrappedFeelSafe'
 

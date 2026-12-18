@@ -1,14 +1,12 @@
 import React from 'react'
-
 import logoColorMarkup from '~/components/assets/radwegecheck-logo-bildmarke-mehrfarbig.svg?raw'
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { Link } from '../Link'
 
 export function Hero() {
   return (
     <section className="flex w-full flex-col items-center bg-brand-light-yellow px-4 pb-12 text-gray-700 lg:px-0">
-      <SvgInline src={logoColorMarkup} className="mb-4 mt-8 h-20" alt="Radwege-Check" />
+      <SvgInline src={logoColorMarkup} className="mt-8 mb-4 h-20" alt="Radwege-Check" />
 
       <h1 className="mb-4 text-5xl font-bold">Mach den Radwege-Check</h1>
 

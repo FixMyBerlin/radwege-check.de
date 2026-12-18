@@ -1,6 +1,5 @@
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
-
 import { TableOfContents, type TocHash, type TocHashLink } from '~/components/TableOfContents'
 
 export function SectionTableOfContents() {

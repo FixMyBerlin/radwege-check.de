@@ -1,9 +1,7 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import spinnerIconMarkup from '~/components/Spinner/assets/spinner-icon.svg?raw'
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { useShowSpinner } from '../ScenesPage/store'
 
 type Props = {

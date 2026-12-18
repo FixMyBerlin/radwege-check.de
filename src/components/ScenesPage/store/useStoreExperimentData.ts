@@ -1,18 +1,18 @@
 import { create } from 'zustand'
-import { useStore } from 'zustand'
-
 import type { AggregationConfig } from '../constants'
+import { useStoreSsr } from './useStoreSsr'
 
 export type ExperimentTextKey = null | 'primary' | 'secondary'
 
 type ExperimentDataState = {
-  itemJsConfig: null | any
+  // ItemsJS ships no types; the configs live in ../constants/itemJsConfig*.const.ts
+  itemJsConfig: null | Record<string, unknown>
   aggregationConfig: null | AggregationConfig
   experimentTextKey: ExperimentTextKey
 }
 
 type ExperimentDataActions = {
-  setItemJsConfig: (config: any) => void
+  setItemJsConfig: (config: Record<string, unknown>) => void
   setAggregationConfig: (config: AggregationConfig) => void
   setExperimentTextKey: (input: ExperimentTextKey) => void
 }
@@ -30,13 +30,14 @@ const experimentDataStore = create<StoreExperimentData>((set) => ({
   },
 }))
 
-export const useExperimentItemJsConfig = () => useStore(experimentDataStore, (s) => s.itemJsConfig)
+export const useExperimentItemJsConfig = () =>
+  useStoreSsr(experimentDataStore, (s) => s.itemJsConfig)
 
 export const useExperimentAggregationConfig = () =>
-  useStore(experimentDataStore, (s) => s.aggregationConfig)
+  useStoreSsr(experimentDataStore, (s) => s.aggregationConfig)
 
 export const useExperimentTextKeyState = () =>
-  useStore(experimentDataStore, (s) => s.experimentTextKey)
+  useStoreSsr(experimentDataStore, (s) => s.experimentTextKey)
 
 /** Non-React reads (e.g. title helpers, dev checks, route bootstrapping). */
 export const getExperimentDataState = () => experimentDataStore.getState()

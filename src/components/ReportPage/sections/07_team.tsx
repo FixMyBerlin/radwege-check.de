@@ -1,8 +1,6 @@
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
-
 import { Link } from '~/components/Link'
-
 import { Headline, LogoWrapper } from '../components'
 import bmdvLogo from './images/logo/BMDV_Fz_2021_Office_Farbe_de.png?url'
 import senatLogo from './images/logo/senatskanzlei-berlin.png?url'

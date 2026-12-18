@@ -2,9 +2,7 @@ import clsx from 'clsx'
 import { scaleLinear } from 'd3-scale'
 import React from 'react'
 import { defineMessages, useIntl } from 'react-intl'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import bikeIconMarkup from './assets/feelsafe-bike-icon.svg?raw'
 import carIconMarkup from './assets/feelsafe-car-icon.svg?raw'
 import walkIconMarkup from './assets/feelsafe-walk-icon.svg?raw'

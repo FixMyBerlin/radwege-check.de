@@ -2,7 +2,8 @@ import { ArrowLeftIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
 import { parseAsArrayOf, parseAsString, useQueryState } from 'nuqs'
 import React, { useLayoutEffect, useState } from 'react'
-
+import { scenesPrimary } from 'virtual:scenes-primary'
+import { scenesSecondary } from 'virtual:scenes-secondary'
 import { buttonStyles, Link, PrintButton } from '~/components/Link'
 import { NuqsClientRoot } from '~/components/NuqsClientRoot'
 import {
@@ -10,30 +11,13 @@ import {
   aggregationConfigSecondary,
 } from '~/components/ScenesPage/constants'
 import { ResultColumn } from '~/components/ScenesPage/Results/ResultColumn'
-import { cleanupCsvData } from '~/components/ScenesPage/utils'
 import { DocumentMetaSync } from '~/components/seo/DocumentMetaSync'
 import { fullUrl, trackContentImpression } from '~/components/utils'
 import { canonicalOrigin } from '~/components/utils/domain/canonicalOrigin.const'
 import { VergleichenPagePrintResult } from '~/components/VergleichenPagePrintResult'
 import { consumeShowBackHandoff } from '~/lib/navigation-handoff'
 
-type Props = {
-  rawScenesPrimary: { node: Record<string, unknown> }[]
-  rawScenesSecondary: { node: Record<string, unknown> }[]
-}
-
-const VergleichenInner = ({ rawScenesPrimary, rawScenesSecondary }: Props) => {
-  const flattenedPrimary = rawScenesPrimary.map((list) => list.node)
-  const scenesPrimary = cleanupCsvData(flattenedPrimary).map((s) => ({
-    ...s,
-    path: `/hauptstrassen/${s.sceneId}`,
-  }))
-  const flattenedSecondary = rawScenesSecondary.map((list) => list.node)
-  const scenesSecondary = cleanupCsvData(flattenedSecondary).map((s) => ({
-    ...s,
-    path: `/nebenstrassen/${s.sceneId}`,
-  }))
-
+const VergleichenInner = () => {
   const [bookmarksArray] = useQueryState('sceneIds', parseAsArrayOf(parseAsString))
 
   const bookmarkScenesPrimary = scenesPrimary.filter((s) => bookmarksArray?.includes(s.sceneId))
@@ -69,7 +53,7 @@ const VergleichenInner = ({ rawScenesPrimary, rawScenesSecondary }: Props) => {
         imageUrl={`${canonicalOrigin}/social-sharing/results.jpg`}
       />
 
-      <h1 className="mx-3 mb-10 text-center text-3xl font-semibold print:hidden sm:text-4xl">
+      <h1 className="mx-3 mb-10 text-center text-3xl font-semibold sm:text-4xl print:hidden">
         {showBackButton && (
           <button
             type="button"
@@ -90,11 +74,11 @@ const VergleichenInner = ({ rawScenesPrimary, rawScenesSecondary }: Props) => {
         {bookmarkScenesPrimary.length ? (
           <div className="rounded border print:inline print:border-0">
             <h2 className="mb-3 bg-brand-light-yellow px-5 py-3 font-semibold uppercase print:hidden">
-              <Link to="/hauptstrassen" state={{ bookmarksArray: ids }}>
+              <Link to="/hauptstrassen/" state={{ bookmarksArray: ids }}>
                 Hauptstraßen
               </Link>
             </h2>
-            <div className="flex pl-1 pr-3 print:hidden print:grid-cols-3">
+            <div className="flex pr-3 pl-1 print:hidden print:grid-cols-3">
               {bookmarkScenesPrimary.map((scene, index) => (
                 <ResultColumn
                   key={scene.sceneId}
@@ -123,11 +107,11 @@ const VergleichenInner = ({ rawScenesPrimary, rawScenesSecondary }: Props) => {
         {bookmarkScenesSecondary.length ? (
           <div className="rounded border print:inline print:border-0">
             <h2 className="mb-3 bg-brand-light-yellow px-5 py-3 font-semibold uppercase print:hidden">
-              <Link to="/nebenstrassen" state={{ bookmarksArray: ids }}>
+              <Link to="/nebenstrassen/" state={{ bookmarksArray: ids }}>
                 Nebenstraßen
               </Link>
             </h2>
-            <div className="flex pl-1 pr-3 print:hidden print:grid-cols-3">
+            <div className="flex pr-3 pl-1 print:hidden print:grid-cols-3">
               {bookmarkScenesSecondary.map((scene, index) => (
                 <ResultColumn
                   key={scene.sceneId}
@@ -155,15 +139,15 @@ const VergleichenInner = ({ rawScenesPrimary, rawScenesSecondary }: Props) => {
         ) : null}
       </div>
 
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 print:hidden">
+      <div className="fixed right-5 bottom-5 z-50 flex flex-col gap-2 print:hidden">
         <PrintButton />
       </div>
     </>
   )
 }
 
-export const VergleichenRoute = (props: Props) => (
+export const VergleichenRoute = () => (
   <NuqsClientRoot>
-    <VergleichenInner {...props} />
+    <VergleichenInner />
   </NuqsClientRoot>
 )

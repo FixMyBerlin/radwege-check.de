@@ -1,8 +1,6 @@
 import React from 'react'
-
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
 import { isDev } from '~/components/utils'
-
 import { ResultBucketProps } from '../../../types'
 import { HandleSingleChoice } from '../ButtonSingleChoice'
 import { useResults } from '../ButtonSingleChoice/useResults'

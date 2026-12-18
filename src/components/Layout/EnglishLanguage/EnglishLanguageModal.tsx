@@ -1,9 +1,7 @@
 import React from 'react'
-
 import { Modal } from '~/components/Modal'
 import { SvgInline } from '~/components/Svg/SvgInline'
-import { isEnglishDomain, primaryDomain } from '~/components/utils'
-
+import { isEnglishDomain, primaryDomain, useIsHydrated } from '~/components/utils'
 import { Link } from '../../Link'
 import googleTranslateLogoMarkup from './assets/google-translate-logo.svg?raw'
 import { googleTranslateUrl } from './utils'
@@ -14,14 +12,14 @@ type Props = {
 }
 
 export const EnglishLanguageModal = ({ visible, domain }: Props) => {
+  const isHydrated = useIsHydrated()
   if (!visible) return null
   if (!domain) return null
 
   if (!isEnglishDomain(domain)) return null
 
-  // Guard SSR
-  const isBrowser = typeof window !== 'undefined'
-  if (!isBrowser) return null
+  // Browser-only (window.location): render after hydration
+  if (!isHydrated) return null
 
   const translateUrl = googleTranslateUrl(window.location)
   if (!translateUrl) return null
@@ -42,7 +40,7 @@ export const EnglishLanguageModal = ({ visible, domain }: Props) => {
         >
           <SvgInline
             src={googleTranslateLogoMarkup}
-            className="mr-1 mt-0.5 h-4 w-4 object-contain"
+            className="mt-0.5 mr-1 h-4 w-4 object-contain"
             aria-hidden
           />{' '}
           Translate page

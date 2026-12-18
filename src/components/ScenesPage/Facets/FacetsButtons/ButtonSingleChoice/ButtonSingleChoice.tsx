@@ -1,10 +1,8 @@
 import React from 'react'
 import { renderToString } from 'react-dom/server'
-
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
 import { SvgInline } from '~/components/Svg/SvgInline'
 import { isDev } from '~/components/utils'
-
 import bikeIconMarkup from '../../../Results/ResultNumbers/assets/bike-icon.svg?raw'
 import type { ResultBucketProps } from '../../../types'
 import { useResults } from './useResults'

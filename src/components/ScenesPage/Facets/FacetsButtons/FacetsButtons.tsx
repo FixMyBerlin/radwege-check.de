@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { useExperimentAggregationConfig } from '../../store'
 import { ResultBucketProps, ResultProps } from '../../types'
 import { checkBucketValueConsistency, checkDataConsistency } from '../utils'
@@ -45,7 +44,7 @@ export const FacetsButtons = ({
   const wrapperClass = clsx(
     'w-full font-condensed',
     {
-      'flex flex-col border border-transparent hover:border-gray-300 overflow-hidden p-1.5':
+      'flex flex-col overflow-hidden border border-transparent p-1.5 hover:border-gray-300':
         showAsList,
     },
     { 'rounded-md': showAsList && choiceMode === 'single' },

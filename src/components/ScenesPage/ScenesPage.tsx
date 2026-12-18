@@ -1,12 +1,9 @@
 import itemsjs from 'itemsjs'
-import { parseAsString, useQueryState } from 'nuqs'
+import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs'
 import React, { useLayoutEffect } from 'react'
-
 import { DocumentMetaSync } from '~/components/seo/DocumentMetaSync'
 import { canonicalOrigin } from '~/components/utils/domain/canonicalOrigin.const'
 import { consumeBookmarksHandoff } from '~/lib/navigation-handoff'
-import type { SiteLocation } from '~/lib/site-location'
-
 import { trackEvent } from '../utils'
 import { BookmarkCollector } from './BookmarkCollector'
 import { Facets, HandleMultiChoiceProps, HandleSingleChoiceProps } from './Facets'
@@ -21,15 +18,15 @@ import {
   useSpinnerActions,
 } from './store'
 import { TitleBar } from './TitleBar'
-import { ResultProps } from './types'
-import { cleanupCsvData, decodeFilter, encodeFilter } from './utils'
+import { searchOrders } from './TitleBar/SearchOrderDropdown'
+import type { ResultProps, ScenePrimaryProps, SceneSecondaryProps } from './types'
+import { decodeFilter, encodeFilter } from './utils'
 
 type Props = {
-  rawScenes: { node: Record<string, unknown> }[] | Record<string, unknown>[]
-  location: SiteLocation
+  scenes: ScenePrimaryProps[] | SceneSecondaryProps[]
 }
 
-export const ScenesPage = ({ rawScenes, location: _location }: Props) => {
+export const ScenesPage = ({ scenes }: Props) => {
   useLayoutEffect(() => {
     const prev = document.body.getAttribute('class') ?? ''
     document.body.setAttribute('class', 'fixed overflow-hidden w-full min-h-full flex')
@@ -42,11 +39,6 @@ export const ScenesPage = ({ rawScenes, location: _location }: Props) => {
     }
   }, [])
 
-  const flattened = rawScenes.map((row: any) =>
-    row && typeof row === 'object' && 'node' in row ? row.node : row,
-  )
-  const scenes = cleanupCsvData(flattened)
-
   const itemJsConfig = useExperimentItemJsConfig()
   const aggregationConfig = useExperimentAggregationConfig()
   const experimentTextKey = useExperimentTextKeyState()
@@ -55,7 +47,8 @@ export const ScenesPage = ({ rawScenes, location: _location }: Props) => {
   const items = itemJsConfig ? itemsjs(scenes, itemJsConfig) : null
 
   const [searchFilters, setSearchFilters] = useQueryState('filter', parseAsString)
-  const [searchOrder, setSearchOrder] = useQueryState('order', parseAsString)
+  // Unknown values (`?order=foo`) parse to `null`, which means the default `desc`.
+  const [searchOrder, setSearchOrder] = useQueryState('order', parseAsStringLiteral(searchOrders))
 
   const decodeFilterWithAggregation = (filterString: string | null | undefined) =>
     decodeFilter(filterString ?? '', aggregationConfig)

@@ -47,6 +47,7 @@ export const Headline = ({ as, children, className, id }: Props) => {
       {id && (
         <a
           href={`#${id}`}
+          aria-label="Link zu diesem Abschnitt"
           className="inline-flex group-hover:opacity-100 sm:opacity-0 sm:transition-opacity"
         >
           <LinkIcon className={as === 'h1' ? 'h-6' : 'h-5'} />

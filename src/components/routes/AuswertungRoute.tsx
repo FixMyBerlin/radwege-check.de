@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { ReportPage } from '~/components/ReportPage'
 import de from '~/components/ReportPage/translations/de.json'
 

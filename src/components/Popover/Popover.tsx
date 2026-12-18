@@ -21,7 +21,7 @@ export const Popover = ({ buttonText, children }: Props) => {
       >
         <HeadlessUiPopover.Panel
           anchor="bottom end"
-          className="w-96 rounded-md border border-neutral-400 bg-neutral-700 p-4 text-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none"
+          className="w-96 rounded-md border border-neutral-400 bg-neutral-700 p-4 text-white shadow-lg ring-1 ring-black/5 focus:outline-none"
         >
           {children}
         </HeadlessUiPopover.Panel>

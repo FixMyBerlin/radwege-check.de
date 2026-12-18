@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { ScenePrimaryProps, SceneSecondaryProps } from '~/components/ScenesPage/types'
 import { formatPercent } from '~/components/utils'
 

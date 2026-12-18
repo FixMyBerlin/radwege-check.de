@@ -5,9 +5,9 @@ import { AuswertungRoute } from '../components/routes/AuswertungRoute'
 import { canonicalOrigin } from '../components/utils/domain/canonicalOrigin.const'
 
 const alternates = [
-  { hreflang: 'de', href: `${canonicalOrigin}/auswertung` },
-  { hreflang: 'en', href: `${canonicalOrigin}/report` },
-  { hreflang: 'es', href: `${canonicalOrigin}/evaluacion` },
+  { hreflang: 'de', href: `${canonicalOrigin}/auswertung/` },
+  { hreflang: 'en', href: `${canonicalOrigin}/report/` },
+  { hreflang: 'es', href: `${canonicalOrigin}/evaluacion/` },
 ]
 ---
 
@@ -21,6 +21,6 @@ const alternates = [
   }}
 >
   <ArticlePageLayout host={Astro.url.host} showEnglishLanguageTeaser={false}>
-    <AuswertungRoute client:only="react" />
+    <AuswertungRoute client:load />
   </ArticlePageLayout>
 </BaseLayout>

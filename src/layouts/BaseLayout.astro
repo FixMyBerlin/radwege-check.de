@@ -12,7 +12,6 @@ import '@fontsource/barlow-condensed/600.css'
 import '@fontsource/barlow-condensed/700.css'
 import '../styles/global.css'
 
-import CanonicalMirrorScript from '~/components/seo/CanonicalMirrorScript.astro'
 import SeoHead from '~/components/seo/SeoHead.astro'
 import { netlifyNonProductionNoindex } from '~/lib/seo-build-flags'
 import type { SeoHeadInput } from '~/lib/seo-head-input'
@@ -42,8 +41,9 @@ const deployNoindex = netlifyNonProductionNoindex()
     <link rel="icon" href="/icons/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/app-icon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <SeoHead {...seo} />
-    <CanonicalMirrorScript />
+    <!-- Scene images come from this bucket (see SceneImage.tsx) -->
+    <link rel="preconnect" href="https://fmb-aws-bucket.s3.eu-central-1.amazonaws.com" />
+    <SeoHead {...seo} lang={lang} />
     <script is:inline define:vars={{ matomoDev }}>
       var _paq = (window._paq = window._paq || [])
       _paq.push(['disableCookies'])

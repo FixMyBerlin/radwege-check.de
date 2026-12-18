@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
-import { SceneImage } from '~/components/ScenesPage'
-
+import { SceneImage } from '~/components/ScenesPage/SceneImage/SceneImage'
 import { Subtitle } from './Subtitle'
 
 type Props = {
@@ -14,13 +12,13 @@ type Props = {
 }
 
 export const Image = ({ source, subtitle, chart, children }: Props) => {
-  const image = source && <SceneImage sceneId={source} alt="" lazy className="mb-1 mt-0" />
+  const image = source && <SceneImage sceneId={source} alt="" lazy className="mt-0 mb-1" />
 
   return (
     <figure className={clsx({ relative: chart }, 'my-2')}>
       {image}
       {children}
-      {chart && <div className="absolute right-3 top-3">{chart}</div>}
+      {chart && <div className="absolute top-3 right-3">{chart}</div>}
       {subtitle && <Subtitle>{subtitle}</Subtitle>}
     </figure>
   )

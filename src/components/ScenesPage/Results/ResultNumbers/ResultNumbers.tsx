@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import { ScenePrimaryProps, SceneSecondaryProps } from '../../types'
 import { ShowTableProps } from '../Results'
 import bikeIconMarkup from './assets/bike-icon.svg?raw'

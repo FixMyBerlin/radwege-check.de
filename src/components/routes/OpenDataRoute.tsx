@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { Link } from '~/components/Link'
 
 export const OpenDataRoute = () => {
@@ -93,12 +92,12 @@ export const OpenDataRoute = () => {
       <h2>OpenSource: Diese Website</h2>
       <p>
         Der Qellcode dieser Website ist OpenSource unter{' '}
-        <Link external to="https://github.com/FixMyBerlin/fixmy.safetycheck">
-          github.com/FixMyBerlin/fixmy.safetycheck
+        <Link external to="https://github.com/FixMyBerlin/radwege-check.de">
+          github.com/FixMyBerlin/radwege-check.de
         </Link>
         <br />
         Lizenz:{' '}
-        <Link external to="https://github.com/FixMyBerlin/fixmy.safetycheck/blob/main/LICENSE.md">
+        <Link external to="https://github.com/FixMyBerlin/radwege-check.de/blob/main/LICENSE.md">
           AGPL-3.0
         </Link>
       </p>

@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { TranslationMissing } from '~/components/TextHelper'
-
 import { useExperimentAggregationConfig } from '../../store'
 
 type Props = {

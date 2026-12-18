@@ -1,9 +1,7 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-import { isDev } from '~/components/utils'
-
+import { isDev, useIsHydrated } from '~/components/utils'
 import { Link } from '../../Link'
 import googleTranslateLogoMarkup from './assets/google-translate-logo.svg?raw'
 import { googleTranslateUrl } from './utils'
@@ -14,11 +12,11 @@ type Props = {
 }
 
 export const EnglishLanguageButton = ({ visible, positionBottom }: Props) => {
+  const isHydrated = useIsHydrated()
   if (!visible) return null
 
-  // Guard SSR
-  const isBrowser = typeof window !== 'undefined'
-  if (!isBrowser) return null
+  // Browser-only (navigator, window.location): render after hydration
+  if (!isHydrated) return null
 
   // Show only if user does not speak German
   // … but show always on DEV.
@@ -42,7 +40,7 @@ export const EnglishLanguageButton = ({ visible, positionBottom }: Props) => {
     >
       <SvgInline
         src={googleTranslateLogoMarkup}
-        className="mr-1 mt-0.5 h-4 w-4 object-contain"
+        className="mt-0.5 mr-1 h-4 w-4 object-contain"
         aria-hidden
       />{' '}
       Translate page

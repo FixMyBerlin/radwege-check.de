@@ -1,8 +1,6 @@
 import clsx from 'clsx'
 import React from 'react'
-
 import { SvgInline } from '~/components/Svg/SvgInline'
-
 import bollardHighMarkup from './assets/bollard_high-icon.svg?raw'
 import bollardSmallMarkup from './assets/bollard_small-icon.svg?raw'
 import dashedLineMarkup from './assets/dashed_line-icon.svg?raw'

@@ -1,6 +1,5 @@
 import clsx from 'clsx'
 import React, { useState } from 'react'
-
 import { Link } from '../../Link'
 import { presetsScenesPrimary, presetsScenesSecondary } from '../../ScenesPage/constants'
 import { SceneCategory } from '../../ScenesPage/types'
@@ -23,7 +22,7 @@ export function Presets() {
     return tabActive(category)
       ? 'h-full w-full p-3 font-semibold'
       : clsx(
-          'h-full w-full bg-brand-light-yellow p-3 hover:underline font-semibold',
+          'h-full w-full bg-brand-light-yellow p-3 font-semibold hover:underline',
           tabActive('primary') ? 'rounded-bl-md' : 'rounded-br-md',
         )
   }
@@ -77,7 +76,8 @@ export function Presets() {
             to={allButtonBySceneCategory[sceneCategory].url}
             classNameOverwrite="inline-flex items-center px-4 py-2 border border-transparent font-semibold rounded-md shadow-sm text-gray-800 bg-white border-gray-400 hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-yellow"
           >
-            Alle {Number(allButtonBySceneCategory[sceneCategory].total).toLocaleString()} Ergebnisse
+            Alle {Number(allButtonBySceneCategory[sceneCategory].total).toLocaleString('de-DE')}{' '}
+            Ergebnisse
           </Link>
         </p>
       </div>

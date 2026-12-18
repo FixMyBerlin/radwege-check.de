@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-
 import { useExperimentAggregationConfig } from '../store'
 import { ResultProps, SearchOptionProps } from '../types'
 import { ResultColumn } from './ResultColumn'
@@ -22,9 +21,14 @@ export const Results = ({ results, searchFilters }: Props) => {
 
   // We force the scroll position to left-top whenever the results changed.
   // Otherwise users might not notice that results change "left" of what they are looking at.
-  useEffect(() => {
-    resultsRef.current.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-  }, [resultItems])
+  const resultSceneIds = resultItems.map((scene) => scene.sceneId).join(',')
+  useEffect(
+    function scrollToStartOnNewResults() {
+      if (!resultSceneIds) return
+      resultsRef.current?.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    },
+    [resultSceneIds],
+  )
 
   const aggregationConfig = useExperimentAggregationConfig()
 

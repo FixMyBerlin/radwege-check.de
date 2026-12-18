@@ -1,9 +1,7 @@
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
-
 import { BarChart, BarChartWrapper, FeelSafe } from '~/components/charts'
 import { Link } from '~/components/Link'
-
 import { Headline, Image, TwoImagesWrapper } from '../components'
 
 export function SectionResults() {
@@ -414,18 +412,18 @@ export function SectionResults() {
 
       <p>
         <FormattedMessage id="05_results.p17" />
-        <ul>
-          <li>
-            <FormattedMessage id="05_results.p17.list1" />
-          </li>
-          <li>
-            <FormattedMessage id="05_results.p17.list2" />
-          </li>
-          <li>
-            <FormattedMessage id="05_results.p17.list3" />
-          </li>
-        </ul>
       </p>
+      <ul>
+        <li>
+          <FormattedMessage id="05_results.p17.list1" />
+        </li>
+        <li>
+          <FormattedMessage id="05_results.p17.list2" />
+        </li>
+        <li>
+          <FormattedMessage id="05_results.p17.list3" />
+        </li>
+      </ul>
 
       <p>
         <FormattedMessage id="05_results.p18" />

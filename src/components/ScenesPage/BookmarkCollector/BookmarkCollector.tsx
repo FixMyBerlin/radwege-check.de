@@ -1,8 +1,6 @@
 import { XMarkIcon, ArrowRightIcon } from '@heroicons/react/24/solid'
 import React from 'react'
-
 import { Link } from '~/components/Link'
-
 import { SceneImage } from '../SceneImage'
 import { useBookmarkActions, useBookmarksState } from '../store'
 
@@ -20,9 +18,9 @@ export function BookmarkCollector() {
             <button
               type="button"
               onClick={() => removeBookmark(bookmark)}
-              className="absolute right-1 top-1 hidden cursor-pointer items-center justify-center p-2 group-hover:flex"
+              className="absolute top-1 right-1 hidden cursor-pointer items-center justify-center p-2 group-hover:flex"
             >
-              <div className="h-8 w-8 items-center justify-center rounded-full border-2 border-brand-yellow bg-brand-yellow p-[0.4rem]  hover:bg-yellow-400">
+              <div className="h-8 w-8 items-center justify-center rounded-full border-2 border-brand-yellow bg-brand-yellow p-[0.4rem] hover:bg-yellow-400">
                 <XMarkIcon className="h-4 w-4" />
               </div>
             </button>
@@ -34,7 +32,7 @@ export function BookmarkCollector() {
         ))}
         <Link
           button
-          to={`/vergleichen?sceneIds=${bookmarks.join(',')}`}
+          to={`/vergleichen/?sceneIds=${bookmarks.join(',')}`}
           state={{ showBack: true }}
           className="h-10 !bg-white"
         >

@@ -1,24 +1,13 @@
-import React, { useLayoutEffect } from 'react'
-
 import { ScenePage } from '~/components/ScenePage'
-import {
-  aggregationConfigSecondary,
-  itemJsConfigSecondary,
-} from '~/components/ScenesPage/constants'
-import { getExperimentDataActions } from '~/components/ScenesPage/store'
+import { useInitExperiment } from '~/components/ScenesPage/store'
 import type { SceneSecondaryProps } from '~/components/ScenesPage/types'
 
 type Props = {
-  pagePath: string
   scene: SceneSecondaryProps | null
 }
 
-export const NebenstrassenSceneRoute = ({ pagePath, scene }: Props) => {
-  useLayoutEffect(() => {
-    getExperimentDataActions().setItemJsConfig(itemJsConfigSecondary)
-    getExperimentDataActions().setAggregationConfig(aggregationConfigSecondary)
-    getExperimentDataActions().setExperimentTextKey('secondary')
-  }, [])
+export const NebenstrassenSceneRoute = ({ scene }: Props) => {
+  useInitExperiment('secondary')
 
   if (!scene) {
     return (
@@ -31,5 +20,5 @@ export const NebenstrassenSceneRoute = ({ pagePath, scene }: Props) => {
     )
   }
 
-  return <ScenePage scene={scene} pagePath={pagePath} />
+  return <ScenePage scene={scene} />
 }

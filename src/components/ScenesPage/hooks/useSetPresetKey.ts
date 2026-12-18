@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-
 import { usePresetActions, usePresetCurrentKey, usePresetPresets } from '../store'
 
 export const useSetPresetKey = (searchFilters: string | null | undefined) => {

@@ -1,5 +1,4 @@
 import React, { useLayoutEffect } from 'react'
-
 import { canonicalOrigin } from '~/components/utils/domain/canonicalOrigin.const'
 
 type DocumentMetaSyncProps = {
@@ -49,13 +48,7 @@ export function DocumentMetaSync({
   noindex = false,
 }: DocumentMetaSyncProps) {
   useLayoutEffect(() => {
-    const siteOrigin = (() => {
-      try {
-        return new URL(canonicalOrigin).origin
-      } catch {
-        return canonicalOrigin
-      }
-    })()
+    const siteOrigin = canonicalOrigin
 
     document.title = title
 

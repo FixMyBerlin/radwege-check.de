@@ -1,8 +1,6 @@
 import React from 'react'
 import { FormattedMessage, useIntl } from 'react-intl'
-
 import { Link } from '~/components/Link'
-
 import { ButtonWrapper, Headline } from '../components'
 
 export function SectionDataset() {

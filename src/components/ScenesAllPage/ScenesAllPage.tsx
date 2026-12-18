@@ -1,32 +1,21 @@
 import React from 'react'
-
 import { FeelSafe } from '../charts'
 import { Link } from '../Link'
 import { SceneImage } from '../ScenesPage'
-import { cleanupCsvData } from '../ScenesPage/utils'
+import type { ScenePrimaryProps, SceneSecondaryProps } from '../ScenesPage/types'
 import { titleScene } from '../ScenesPage/utils/titleScenes'
 
 type SceneKind = 'primary' | 'secondary'
 
 type Props = {
-  rawScenes: { node: Record<string, unknown> }[] | Record<string, unknown>[]
+  scenes: ScenePrimaryProps[] | SceneSecondaryProps[]
   sceneKind: SceneKind
 }
 
-export const ScenesAllPage = ({ rawScenes, sceneKind }: Props) => {
-  const flattened = rawScenes.map((list: any) =>
-    list && typeof list === 'object' && 'node' in list ? list.node : list,
-  )
-  const clean = cleanupCsvData(flattened)
-  const base = sceneKind === 'primary' ? '/hauptstrassen' : '/nebenstrassen'
-  const scenes = clean
-    .sort((a, b) => a.voteScore - b.voteScore)
-    .map((s) => ({
-      ...s,
-      path: `${base}/${s.sceneId}`,
-    }))
+export const ScenesAllPage = ({ scenes: allScenes, sceneKind }: Props) => {
+  const scenes = [...allScenes].sort((a, b) => a.voteScore - b.voteScore)
 
-  const totalResults = Number(scenes.length).toLocaleString()
+  const totalResults = Number(scenes.length).toLocaleString('de-DE')
 
   const categoryTranslation = sceneKind === 'primary' ? 'Hauptstrassen' : 'Nebenstrassen'
   const resultsPath = sceneKind === 'primary' ? '/hauptstrassen' : '/nebenstrassen'
@@ -50,7 +39,7 @@ export const ScenesAllPage = ({ rawScenes, sceneKind }: Props) => {
       </p>
 
       <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {scenes.map((scene) => (
+        {scenes.map((scene, index) => (
           <Link
             key={scene.sceneId}
             to={scene.path}
@@ -59,9 +48,10 @@ export const ScenesAllPage = ({ rawScenes, sceneKind }: Props) => {
             <div className="relative">
               <SceneImage
                 sceneId={scene.sceneId}
+                lazy={index > 7}
                 className="mb-2 rounded object-cover object-bottom"
               />
-              <div className="absolute right-1 top-1">
+              <div className="absolute top-1 right-1">
                 <FeelSafe value={scene.voteScore} standalone big />
               </div>
             </div>

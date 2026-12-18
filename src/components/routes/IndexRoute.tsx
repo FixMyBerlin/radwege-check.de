@@ -1,5 +1,4 @@
 import React from 'react'
-
 import { Hero, Logos, Presets, UsageExamples } from '~/components/Homepage'
 
 export const IndexRoute = () => {

@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { useStore } from 'zustand'
-
 import { trackContentInteraction } from '~/components/utils'
 
 type SceneIds = string
@@ -13,7 +12,6 @@ type BookmarkActions = {
   setBookmarks: (bookmark: SceneIds[]) => void
   addBookmark: (bookmark: SceneIds) => void
   removeBookmark: (sceneId: string) => void
-  isInBookmarks: (sceneId: string) => boolean
   toggleBookmark: (sceneId: string) => void
 }
 
@@ -54,13 +52,9 @@ const bookmarksStore = create<StoreBookmarksData>((set, get) => ({
         url: `#${sceneId}`,
       })
     },
-    isInBookmarks: (sceneId) => {
-      const { bookmarks } = get()
-      return bookmarks.includes(sceneId)
-    },
     toggleBookmark: (sceneId) => {
-      const { isInBookmarks, removeBookmark, addBookmark } = get().actions
-      if (isInBookmarks(sceneId)) {
+      const { removeBookmark, addBookmark } = get().actions
+      if (get().bookmarks.includes(sceneId)) {
         removeBookmark(sceneId)
       } else {
         addBookmark(sceneId)
@@ -70,5 +64,9 @@ const bookmarksStore = create<StoreBookmarksData>((set, get) => ({
 }))
 
 export const useBookmarksState = () => useStore(bookmarksStore, (s) => s.bookmarks)
+
+/** Subscribes to one scene, so only its pin re-renders when the bookmarks change. */
+export const useIsBookmarked = (sceneId: string) =>
+  useStore(bookmarksStore, (s) => s.bookmarks.includes(sceneId))
 
 export const useBookmarkActions = () => useStore(bookmarksStore, (s) => s.actions)

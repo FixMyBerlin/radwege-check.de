@@ -1,6 +1,5 @@
 import clsx from 'clsx'
-import React, { useEffect, useState } from 'react'
-
+import React from 'react'
 import { FeelSafe } from '../FeelSafe'
 import type { FeelsafeIcon } from '../FeelSafe'
 import { BarElement } from './BarElement'
@@ -24,8 +23,7 @@ type WeightChartProps = {
 type BarChartProps = WeightChartProps | ScaleChartProps
 
 export const BarChart = ({ titleClass, title, data, feelsafe, feelsafeIcon }: BarChartProps) => {
-  const [isWeightGraph, setWeightGraph] = useState(data.length === 1)
-  useEffect(() => setWeightGraph(data.length === 1), [data.length])
+  const isWeightGraph = data.length === 1
 
   // For some reason the FeelSafe has a paddging, which we compensate with a smaller gap and -mr-2
   return (
@@ -54,8 +52,7 @@ export const BarChart = ({ titleClass, title, data, feelsafe, feelsafeIcon }: Ba
               value={d}
               index={i}
               isWeightGraph={isWeightGraph}
-              // this index is stable
-
+              // The bars never reorder, so the index is a stable key.
               key={i}
             />
           ))}

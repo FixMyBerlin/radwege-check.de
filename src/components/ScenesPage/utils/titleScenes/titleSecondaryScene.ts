@@ -1,5 +1,4 @@
 import { allowVerboseDebug } from '~/components/utils'
-
 import { SceneSecondaryProps } from '../../types'
 import {
   textBicycleStreetType,
@@ -11,12 +10,7 @@ import { sceneId } from './textShared.const'
 import { OptionalOptionProps } from './types'
 import { checkAndClean } from './utils'
 
-export type TitleSecondaryScene = Partial<SceneSecondaryProps> &
-  SceneSecondaryProps['sceneId'] &
-  SceneSecondaryProps['bicycleStreetType'] &
-  SceneSecondaryProps['motorVehicleTrafficVolumen'] &
-  SceneSecondaryProps['carriagewayDirection'] &
-  SceneSecondaryProps['parkingCategory']
+export type TitleSecondaryScene = Partial<SceneSecondaryProps>
 
 export const titleSecondaryScene = (
   scene: TitleSecondaryScene,
