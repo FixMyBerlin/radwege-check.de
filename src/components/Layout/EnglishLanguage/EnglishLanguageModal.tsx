@@ -8,18 +8,17 @@ import { googleTranslateUrl } from './utils'
 
 type Props = {
   visible: boolean
-  domain: string
 }
 
-export const EnglishLanguageModal = ({ visible, domain }: Props) => {
+/**
+ * Shown on bikelane-safetycheck.net. The static HTML is the same for both domains,
+ * so the domain can only be read in the browser (after hydration), never at build time.
+ */
+export const EnglishLanguageModal = ({ visible }: Props) => {
   const isHydrated = useIsHydrated()
   if (!visible) return null
-  if (!domain) return null
-
-  if (!isEnglishDomain(domain)) return null
-
-  // Browser-only (window.location): render after hydration
   if (!isHydrated) return null
+  if (!isEnglishDomain(window.location.host)) return null
 
   const translateUrl = googleTranslateUrl(window.location)
   if (!translateUrl) return null

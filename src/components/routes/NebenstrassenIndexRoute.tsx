@@ -3,18 +3,13 @@ import { LayoutScenes } from '~/components/Layout'
 import { NuqsClientRoot } from '~/components/NuqsClientRoot'
 import { ScenesPage } from '~/components/ScenesPage'
 import { useInitExperiment } from '~/components/ScenesPage/store'
-import type { SiteLocation } from '~/lib/site-location'
 
-type Props = {
-  location: SiteLocation
-}
-
-export const NebenstrassenIndexRoute = ({ location }: Props) => {
+export const NebenstrassenIndexRoute = () => {
   useInitExperiment('secondary')
 
   return (
     <NuqsClientRoot>
-      <LayoutScenes location={location}>
+      <LayoutScenes>
         <ScenesPage scenes={scenesSecondary} />
       </LayoutScenes>
     </NuqsClientRoot>

@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { NebenstrassenIndexRoute } from '../../components/routes/NebenstrassenIndexRoute'
-import { siteLocationFromUrl } from '../../lib/site-location'
-
-const location = siteLocationFromUrl(Astro.url)
 ---
 
 <BaseLayout
@@ -14,6 +11,5 @@ const location = siteLocationFromUrl(Astro.url)
 >
   <NebenstrassenIndexRoute
     client:load
-    location={location}
   />
 </BaseLayout>

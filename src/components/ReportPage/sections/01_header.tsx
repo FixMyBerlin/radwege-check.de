@@ -17,7 +17,7 @@ export function SectionHeader() {
 
       <p>
         <span className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-yellow">
-          <SvgInline src={authorIconMarkup} className="h-5 w-5 text-stone-800" aria-hidden />{' '}
+          <SvgInline src={authorIconMarkup} className="text-stone-800" aria-hidden />{' '}
         </span>
         <FormattedDate value={new Date('2020-06-06')} />{' '}
         <FormattedMessage id="article.attribution" /> |{' '}

@@ -31,15 +31,7 @@ This page can be accessed via radwege-check.de and bikelane-safetycheck.net. Whe
 
 Whenever the domain includes `bikelane-safetycheck`, the componente `components/Layout/EnglishLanguage/EnglishLanguageModal` is visible.
 
-To test this, you can setup a custom `.test` domain locally:
-
-- `sudo code /etc/hosts`
-- add
-  ```
-  127.0.0.1 radwege-check.test
-  127.0.0.1 bikelane-safetycheck.test
-  ```
-- `bun run dev -- --host` and open `http://bikelane-safetycheck.test:4321/`
+To test this, run `bun run dev` and open `http://bikelane-safetycheck.localhost:4321/` (browsers resolve `*.localhost` to your machine).
 
 ## License
 
