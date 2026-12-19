@@ -11,16 +11,23 @@ type SvgInlineProps = {
   src: string
   /** Classes for the `<svg>` itself, like on an `<img>` (e.g. `h-4 w-auto`). */
   className?: string
+  /** Inline style for the `<svg>` itself (string values, e.g. `{ height: '10px' }`). */
+  style?: React.CSSProperties
   /** Accessible name; without it the icon is decorative (`aria-hidden`). */
   alt?: string
   'aria-label'?: string
   'aria-hidden'?: boolean
 } & Omit<React.HTMLAttributes<HTMLSpanElement>, 'children' | 'dangerouslySetInnerHTML'>
 
+const styleToCss = (style: React.CSSProperties) =>
+  Object.entries(style)
+    .map(([key, value]) => `${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}:${value}`)
+    .join(';')
+
 const escapeAttribute = (value: string) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 
 /**
- * Renders the SVG markup with `className` and ARIA attributes on the `<svg>` element.
+ * Renders the SVG markup with `className`, `style`, `title` and ARIA attributes on the `<svg>` element.
  * The classes must sit on the SVG: a wrapper with only a height or only a width gives the SVG
  * no size it can scale from, so it would collapse to 0×0.
  */
@@ -31,11 +38,13 @@ export function SvgInline({
   'aria-label': ariaLabel,
   'aria-hidden': ariaHidden,
   title,
+  style,
   ...rest
 }: SvgInlineProps) {
   const label = alt ?? ariaLabel
   const attributes = [
     className && `class="${escapeAttribute(className)}"`,
+    style && `style="${escapeAttribute(styleToCss(style))}"`,
     label ? `role="img" aria-label="${escapeAttribute(label)}"` : '',
     (ariaHidden ?? !label) ? 'aria-hidden="true" focusable="false"' : '',
   ]
