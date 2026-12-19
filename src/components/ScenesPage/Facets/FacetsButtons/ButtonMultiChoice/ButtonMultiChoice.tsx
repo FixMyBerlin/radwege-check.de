@@ -3,6 +3,7 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
 import { SvgInline } from '~/components/Svg/SvgInline'
+import { useTooltip } from '~/components/Tooltip/Tooltip'
 import { isDev } from '~/components/utils'
 import bikeIconMarkup from '../../../Results/ResultNumbers/assets/bike-icon.svg?raw'
 import type { ResultBucketProps } from '../../../types'
@@ -48,6 +49,28 @@ export const ButtonMultiChoice = ({
   const formKey = `${aggregationKey}-${bucket.key}`
   const bucketLabel = aggregationConfig[aggregationKey].buckets[bucket.key] || 'TODO'
 
+  const { referenceProps, tooltip } = useTooltip(
+    [
+      resultFuture === 0
+        ? 'Auswahl würde 0 Ergebnisse zeigen.'
+        : uiCanpress
+          ? `Ergebnisse ${resultFuture ?? '-'}`
+          : 'Auswahl würde die Ergebnisse nicht verändern.',
+      isDev &&
+        JSON.stringify({
+          resultFuture,
+          uiSelected,
+          uiCanpress,
+          total: paginationTotal,
+          bucketCount: bucket?.doc_count,
+          bucketSelected: bucket?.selected,
+          anySelected: buckets.some((b) => b.selected),
+        }),
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  )
+
   return (
     <label
       htmlFor={formKey}
@@ -68,25 +91,7 @@ export const ButtonMultiChoice = ({
         { 'cursor-not-allowed': !uiCanpress },
         { 'text-slate-500': !uiCanpress && uiSelected },
       )}
-      title={[
-        resultFuture === 0
-          ? 'Auswahl würde 0 Ergebnisse zeigen.'
-          : uiCanpress
-            ? `Ergebnisse ${resultFuture ?? '-'}`
-            : 'Auswahl würde die Ergebnisse nicht verändern.',
-        isDev &&
-          JSON.stringify({
-            resultFuture,
-            uiSelected,
-            uiCanpress,
-            total: paginationTotal,
-            bucketCount: bucket?.doc_count,
-            bucketSelected: bucket?.selected,
-            anySelected: buckets.some((b) => b.selected),
-          }),
-      ]
-        .filter(Boolean)
-        .join('\n')}
+      {...referenceProps}
     >
       <input
         id={formKey}
@@ -133,6 +138,7 @@ export const ButtonMultiChoice = ({
         }}
         aria-hidden="true"
       />
+      {tooltip}
     </label>
   )
 }

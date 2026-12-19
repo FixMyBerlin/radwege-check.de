@@ -2,6 +2,7 @@ import { InformationCircleIcon } from '@heroicons/react/24/solid'
 import clsx from 'clsx'
 import React from 'react'
 import { TranslationMissing } from '~/components/TextHelper'
+import { useTooltip } from '~/components/Tooltip/Tooltip'
 import { formatMeter, isDev } from '~/components/utils'
 import { AggregationConfig } from '../../constants'
 import { Icons } from '../../Facets/FacetsButtons'
@@ -41,6 +42,13 @@ export const ResultCell = ({
     scene[`${keyName}Number`] !== 0 &&
     !Number.isNaN(scene[`${keyName}Number`])
 
+  const filterTooltip = useTooltip(
+    bucketActive ? 'Für diese Gruppe ist ein Filter aktiv.' : undefined,
+  )
+  const laneWidthTooltip = useTooltip(
+    keyName === 'bicycleLaneWidth' ? laneWidthCalculationText(scene) : undefined,
+  )
+
   return (
     <section
       title={isDev ? `${keyName}: ${scene[keyName]}` : ''}
@@ -52,19 +60,16 @@ export const ResultCell = ({
           : 'border-dotted border-stone-200',
       )}
     >
-      <h3
-        title={bucketActive ? 'Filter-Gruppe aktiv' : ''}
-        className="mb-0.5 flex items-center justify-between text-xxs font-semibold"
-      >
+      <h3 className="mb-0.5 flex items-center justify-between text-xxs font-semibold">
         {titleTranslation}
         {bucketActive && (
           <>
             {' '}
             <span
               className="font-xl mr-1 inline-flex h-2 w-2 cursor-help content-center items-center rounded-full bg-yellow-200 text-yellow-200 print:hidden"
-              title="Für diese Gruppe ist ein Filter aktiv."
+              {...filterTooltip.referenceProps}
             >
-              ・
+              ・{filterTooltip.tooltip}
             </span>
           </>
         )}
@@ -85,9 +90,10 @@ export const ResultCell = ({
           'bicycleLaneWidthWithoutBufferAndDooringZoneNumber' in scene &&
           (scene.bicycleLaneWidthWithoutBufferAndDooringZoneNumber > 0 ? (
             <span
-              title={laneWidthCalculationText(scene)}
               className="group flex cursor-help justify-between"
+              {...laneWidthTooltip.referenceProps}
             >
+              {laneWidthTooltip.tooltip}
               <span>
                 Nutzbare Breite:{' '}
                 <span className="ml-0.5 font-light text-neutral-500">

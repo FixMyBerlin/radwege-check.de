@@ -1,5 +1,6 @@
 import React from 'react'
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
+import { Tooltip } from '~/components/Tooltip/Tooltip'
 import { isDev } from '~/components/utils'
 import { ResultBucketProps } from '../../../types'
 import { HandleSingleChoice } from '../ButtonSingleChoice'
@@ -28,37 +29,43 @@ export const ButtonIcon = ({ aggregationKey, bucket, handleClick, paginationTota
     uiCanpress,
   })
 
+  const tooltipText = [
+    aggregationConfig[aggregationKey].buckets[bucket.key],
+    resultFuture === 0
+      ? 'Auswahl würde 0 Ergebnisse zeigen.'
+      : `Ergebnisse ${resultFuture ?? 'todo'}`,
+    isDev &&
+      JSON.stringify({
+        resultFuture,
+        uiSelected,
+        uiCanpress,
+        total: paginationTotal,
+        bucketCount: bucket?.doc_count,
+        bucketSelected: bucket?.selected,
+      }),
+  ]
+    .filter(Boolean)
+    .join('\n')
+
   return (
-    <button
-      key={bucket.key}
-      type="button"
-      className={buttonClasses}
-      onClick={() =>
-        handleClick({
-          aggregationKey,
-          selectedBucketKey: bucket.key,
-        })
-      }
-      disabled={!uiCanpress}
-      title={[
-        aggregationConfig[aggregationKey].buckets[bucket.key],
-        resultFuture === 0
-          ? 'Auswahl würde 0 Ergebnisse zeigen.'
-          : `Ergebnisse ${resultFuture ?? 'todo'}`,
-        isDev &&
-          JSON.stringify({
-            resultFuture,
-            uiSelected,
-            uiCanpress,
-            total: paginationTotal,
-            bucketCount: bucket?.doc_count,
-            bucketSelected: bucket?.selected,
-          }),
-      ]
-        .filter(Boolean)
-        .join('\n')}
-    >
-      <Icons forValue={bucket.key} className={iconClasses} />
-    </button>
+    // Wrapper: a disabled button fires no mouse events, but the hint matters most then.
+    <Tooltip as="span" text={tooltipText} key={bucket.key}>
+      <button
+        type="button"
+        className={buttonClasses}
+        onClick={() =>
+          handleClick({
+            aggregationKey,
+            selectedBucketKey: bucket.key,
+          })
+        }
+        disabled={!uiCanpress}
+        aria-label={String(
+          aggregationConfig[aggregationKey].buckets[bucket.key] ?? bucket.key,
+        ).replace(/<[^>]*>/g, '')}
+      >
+        <Icons forValue={bucket.key} className={iconClasses} />
+      </button>
+    </Tooltip>
   )
 }

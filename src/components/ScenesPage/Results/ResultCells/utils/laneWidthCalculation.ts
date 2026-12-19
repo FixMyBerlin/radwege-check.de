@@ -27,7 +27,7 @@ export const laneWidthCalculationText = (scene: ScenePrimaryProps | SceneSeconda
     right = `abzüglich ${Number(scene.bufferRightWidthNumber).toLocaleString('de-DE')} m Markierung Rechts`
   }
 
-  const sum = `= ${scene.bicycleLaneWidthWithoutBufferAndDooringZoneNumber} nutzbare Breite`
+  const sum = `= ${Number(scene.bicycleLaneWidthWithoutBufferAndDooringZoneNumber).toLocaleString('de-DE')} m nutzbare Breite`
 
   return [base, left, right, sum].flat().join('\n')
 }
