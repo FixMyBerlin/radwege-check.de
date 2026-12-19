@@ -1,0 +1,69 @@
+---
+import { canonicalOrigin } from '~/components/utils/domain/canonicalOrigin.const'
+import { netlifyNonProductionNoindex } from '~/lib/seo-build-flags'
+import { SEO_DEFAULT_DESCRIPTION, SEO_DEFAULT_TITLE } from '~/lib/seo-defaults'
+import type { SeoHeadInput } from '~/lib/seo-head-input'
+
+const {
+  title,
+  description,
+  sharingTitle,
+  imagePath,
+  imageUrl,
+  article = false,
+  noindex = false,
+  canonical = true,
+  lang = 'de',
+  imageSize,
+  alternates = [],
+} = Astro.props as SeoHeadInput
+
+const siteOrigin = canonicalOrigin
+
+const withTitle = title?.trim() || SEO_DEFAULT_TITLE
+const withDescription = description?.trim() || SEO_DEFAULT_DESCRIPTION
+const ogTitle = sharingTitle?.trim() || withTitle
+
+const absoluteImage =
+  imageUrl?.trim() ||
+  (imagePath ? new URL(imagePath, siteOrigin).href : new URL('/social-sharing/default.jpg', siteOrigin).href)
+
+// Both domains (radwege-check.de, bikelane-safetycheck.net) serve this site; radwege-check.de is canonical.
+// Query params (filters, bookmarks) are views of the same page, so they are not part of the canonical URL.
+const is404 = Astro.url.pathname.startsWith('/404')
+const canonicalUrl = is404 || !canonical ? null : new URL(Astro.url.pathname, canonicalOrigin).href
+
+const deployNoindex = netlifyNonProductionNoindex()
+const robotsContent = deployNoindex ? 'noindex, nofollow' : noindex ? 'noindex' : null
+---
+
+<title>{withTitle}</title>
+<meta name="description" content={withDescription} />
+{canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
+
+<meta property="og:site_name" content="Radwege-Check" />
+<meta property="og:locale" content={{ de: 'de_DE', en: 'en_GB', es: 'es_ES' }[lang] ?? 'de_DE'} />
+{canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
+
+<meta property="og:title" content={ogTitle} />
+<meta name="twitter:title" content={ogTitle} />
+
+<meta property="og:description" content={withDescription} />
+<meta name="twitter:description" content={withDescription} />
+
+<meta name="image" content={absoluteImage} />
+<meta property="og:image" content={absoluteImage} />
+<meta name="twitter:image" content={absoluteImage} />
+<meta name="twitter:card" content="summary_large_image" />
+
+{article ? <meta property="og:type" content="article" /> : null}
+
+{robotsContent ? <meta name="robots" content={robotsContent} /> : null}
+
+{Object.entries(imageSize ?? {}).map(([key, value]) => (
+  <meta property={`og:image:${key}`} content={`${value}`} />
+))}
+
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+))}

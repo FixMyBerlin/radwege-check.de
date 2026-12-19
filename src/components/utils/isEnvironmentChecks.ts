@@ -1,14 +1,8 @@
-import { englishDomainHost, primaryDomainHost } from './domain'
+// Build-time only, so server HTML and first client render agree (no hydration mismatch).
+export const isDev = Boolean(import.meta.env?.DEV)
 
-export const isDev =
-  typeof window !== 'undefined' && window.location.host.includes('localhost')
+// Production *build* (also Netlify previews). Gates the dev-only data consistency checks.
+export const isProduction = Boolean(import.meta.env?.PROD)
 
-// ☝️ It is not enough to check the SSR state, because rehydration will than bypass this check.
-//   we also need to check the production state inside the browser…
-// CONTEXT: https://docs.netlify.com/configure-builds/environment-variables/#build-metadata
-export const isProduction =
-  !isDev &&
-  (process.env.CONTEXT === 'production' ||
-    (typeof window !== 'undefined' &&
-      (window.location.host === primaryDomainHost ||
-        window.location.host === englishDomainHost)))
+/** Debug logging for filters / titles — off in Vitest (`MODE === 'test'`). */
+export const allowVerboseDebug = import.meta.env?.MODE === 'test' ? false : isDev

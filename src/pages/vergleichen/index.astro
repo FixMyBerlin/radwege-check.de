@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ArticlePageLayout from '../../layouts/ArticlePageLayout.astro'
+import { VergleichenRoute } from '../../components/routes/VergleichenRoute'
+import { canonicalOrigin } from '../../components/utils/domain/canonicalOrigin.const'
+
+const defaultImage = `${canonicalOrigin}/social-sharing/results.jpg`
+---
+
+<BaseLayout
+  seo={{
+    canonical: false,
+    title: 'Ausgewählte Radverkehrsanlagen vergleichen',
+    description: 'Vergleiche ausgewählte Szenen aus Haupt- und Nebenstraßen im Radwege-Check.',
+    imageUrl: defaultImage,
+  }}
+>
+  <ArticlePageLayout
+    host={Astro.url.host}
+    maxWidthClass="max-w-full lg:mx-5 flex items-center flex-col"
+    prose={false}
+    printHideHeader
+  >
+    <VergleichenRoute client:load />
+  </ArticlePageLayout>
+</BaseLayout>

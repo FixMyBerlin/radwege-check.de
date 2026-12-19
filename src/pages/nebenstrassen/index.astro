@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { NebenstrassenIndexRoute } from '../../components/routes/NebenstrassenIndexRoute'
+import { siteLocationFromUrl } from '../../lib/site-location'
+
+const location = siteLocationFromUrl(Astro.url)
+---
+
+<BaseLayout
+  seo={{
+    canonical: false,
+    title: 'Radwege-Check Nebenstrasse – Alle Varianten filtern',
+  }}
+>
+  <NebenstrassenIndexRoute
+    client:load
+    location={location}
+  />
+</BaseLayout>

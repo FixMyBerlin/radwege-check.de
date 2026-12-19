@@ -1,58 +1,35 @@
-import React, { useMemo } from 'react'
-import { useStore } from 'zustand'
+import React from 'react'
 import { FeelSafe } from '../charts'
-import { MetaTags } from '../Layout'
 import { Link } from '../Link'
 import { SceneImage } from '../ScenesPage'
-import { useStoreExperimentData } from '../ScenesPage/store'
-import { cleanupCsvData } from '../ScenesPage/utils'
+import type { ScenePrimaryProps, SceneSecondaryProps } from '../ScenesPage/types'
 import { titleScene } from '../ScenesPage/utils/titleScenes'
 
+type SceneKind = 'primary' | 'secondary'
+
 type Props = {
-  rawScenes: any
+  scenes: ScenePrimaryProps[] | SceneSecondaryProps[]
+  sceneKind: SceneKind
 }
 
-export const ScenesAllPage: React.FC<Props> = ({ rawScenes }) => {
-  const scenes = useMemo(() => {
-    // Flatten the data by extracting the objects we want from [node: { /* object */ }, node: { /* object */ }, …]
-    const flattened = rawScenes.map((list) => list.node)
-    // Clean the data
-    const clean = cleanupCsvData(flattened)
-    return clean.sort((a, b) => a.voteScore - b.voteScore)
-  }, [rawScenes])
+export const ScenesAllPage = ({ scenes: allScenes, sceneKind }: Props) => {
+  const scenes = [...allScenes].sort((a, b) => a.voteScore - b.voteScore)
 
-  const totalResults = Number(scenes.length).toLocaleString()
+  const totalResults = Number(scenes.length).toLocaleString('de-DE')
 
-  const { experimentTextKey } = useStore(useStoreExperimentData)
-  const categoryTranslation =
-    experimentTextKey === 'primary' ? 'Hauptstrassen' : 'Nebenstrassen'
-  const resultsPath =
-    experimentTextKey === 'primary' ? '/hauptstrassen' : '/nebenstrassen'
-  const otherCategoryTranslation =
-    experimentTextKey === 'primary' ? 'Nebenstrassen' : 'Hauptstrassen'
-  const otherResultsPath =
-    experimentTextKey === 'primary'
-      ? '/nebenstrassen/alle'
-      : '/hauptstrassen/alle'
+  const categoryTranslation = sceneKind === 'primary' ? 'Hauptstrassen' : 'Nebenstrassen'
+  const resultsPath = sceneKind === 'primary' ? '/hauptstrassen' : '/nebenstrassen'
+  const otherCategoryTranslation = sceneKind === 'primary' ? 'Nebenstrassen' : 'Hauptstrassen'
+  const otherResultsPath = sceneKind === 'primary' ? '/nebenstrassen/alle' : '/hauptstrassen/alle'
 
   return (
     <>
-      <MetaTags
-        article
-        noindex
-        title={`Alle ${Number(
-          totalResults,
-        ).toLocaleString()} Szenen auf ${categoryTranslation}.`}
-        description="Auf Basis eine Umfrage mit über 22.000 Teilnehmenden."
-        imagePath="/social-sharing/results.jpg"
-      />
-
       <h1 className="mb-5 text-center text-4xl font-semibold">
         Alle {totalResults} Szenen für {categoryTranslation}
       </h1>
       <p className="mb-6 text-center text-gray-500">
-        Aus dem Blickwinkel einer Fahrradfahrer:in. Die Sortierung zeigt die am
-        schlechtesten bewerteten Szenen zuerst.
+        Aus dem Blickwinkel einer Fahrradfahrer:in. Die Sortierung zeigt die am schlechtesten
+        bewerteten Szenen zuerst.
       </p>
       <p className="text-center">
         <Link to={resultsPath} button className="mr-2">
@@ -62,7 +39,7 @@ export const ScenesAllPage: React.FC<Props> = ({ rawScenes }) => {
       </p>
 
       <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {scenes.map((scene) => (
+        {scenes.map((scene, index) => (
           <Link
             key={scene.sceneId}
             to={scene.path}
@@ -71,9 +48,10 @@ export const ScenesAllPage: React.FC<Props> = ({ rawScenes }) => {
             <div className="relative">
               <SceneImage
                 sceneId={scene.sceneId}
+                lazy={index > 7}
                 className="mb-2 rounded object-cover object-bottom"
               />
-              <div className="absolute right-1 top-1">
+              <div className="absolute top-1 right-1">
                 <FeelSafe value={scene.voteScore} standalone big />
               </div>
             </div>

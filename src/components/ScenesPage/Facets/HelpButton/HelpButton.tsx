@@ -1,10 +1,10 @@
 import { Dialog, Transition } from '@headlessui/react'
 import { VideoCameraIcon } from '@heroicons/react/24/outline'
-import { StaticImage } from 'gatsby-plugin-image'
 import React, { Fragment, useState } from 'react'
 import { buttonStyles, Link } from '~/components/Link'
+import videoPreviewUrl from './assets/video-preview.png?url'
 
-export const HelpButton: React.FC = () => {
+export function HelpButton() {
   const [open, setOpen] = useState(false)
 
   return (
@@ -27,7 +27,7 @@ export const HelpButton: React.FC = () => {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+            <div className="fixed inset-0 bg-gray-500/75 transition-opacity" />
           </Transition.Child>
 
           <div className="fixed inset-0 z-10 overflow-y-auto">
@@ -41,12 +41,12 @@ export const HelpButton: React.FC = () => {
                 leaveFrom="opacity-100 translate-y-0 sm:scale-100"
                 leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
               >
-                <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-sm sm:p-6">
+                <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-sm sm:p-6">
                   <div>
                     <div className="mt-3 text-center sm:mt-5">
                       <Dialog.Title
                         as="h3"
-                        className="text-lg font-semibold leading-6 text-gray-900"
+                        className="text-lg leading-6 font-semibold text-gray-900"
                       >
                         Wir zeigen dir die wichtigen Funktionen …
                       </Dialog.Title>
@@ -57,11 +57,7 @@ export const HelpButton: React.FC = () => {
                           to="https://twitter.com/FixMyBerlin/status/1551478695231094784"
                           className={open ? 'block' : 'hidden'}
                         >
-                          <StaticImage
-                            src="./assets/video-preview.png"
-                            className="w-full"
-                            alt=""
-                          />
+                          <img src={videoPreviewUrl} className="w-full" alt="" />
                         </Link>
                       </div>
                     </div>
@@ -75,11 +71,7 @@ export const HelpButton: React.FC = () => {
                     >
                       Video anschauen …
                     </Link>
-                    <button
-                      type="button"
-                      className={buttonStyles}
-                      onClick={() => setOpen(false)}
-                    >
+                    <button type="button" className={buttonStyles} onClick={() => setOpen(false)}>
                       Schließen
                     </button>
                   </div>

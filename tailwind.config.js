@@ -1,7 +1,9 @@
+import forms from '@tailwindcss/forms'
+import typography from '@tailwindcss/typography'
+
 /** @type {import('tailwindcss').Config} */
-/* eslint-disable global-require */
-module.exports = {
-  content: ['./src/**/*.{js,jsx,ts,tsx,svg}'],
+export default {
+  content: ['./src/**/*.{js,jsx,ts,tsx,svg,astro}'],
   theme: {
     extend: {
       colors: {
@@ -24,5 +26,5 @@ module.exports = {
       semi: ['Barlow Semi Condensed', 'sans-serif'],
     },
   },
-  plugins: [require('@tailwindcss/typography'), require('@tailwindcss/forms')],
+  plugins: [typography, forms],
 }

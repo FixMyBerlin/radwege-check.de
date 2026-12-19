@@ -1,0 +1,3 @@
+/redirect-test/* https://www.fixmycity.de/#redirect-test-successfull
+# Gatsby served the sitemap here
+/sitemap/sitemap-index.xml /sitemap-index.xml 301

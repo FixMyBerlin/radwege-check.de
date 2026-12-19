@@ -1,8 +1,9 @@
-import { ScenePrimaryProps } from '../types'
+import type { ScenePrimaryProps } from '../types'
 
 /**
  * We paste the data from our Google Spreadsheet CSV export without further cleanup.
- * That makes for an easy update process from Spreadsheet to Gatsby.
+ * That makes for an easy update process from Spreadsheet to the site.
+ * Runs at build time (content collections and `vite-plugin-scenes.ts`).
  * This helper will cleanup the bad data types for undefined and number data.
  */
 export const cleanupCsvData = (input): ScenePrimaryProps[] => {
@@ -26,7 +27,9 @@ export const cleanupCsvData = (input): ScenePrimaryProps[] => {
           key.endsWith('Means') ||
           key.endsWith('Number'))
       ) {
-        cleaned[index][key] = parseFloat(cleaned[index][key].replace(',', '.'))
+        const number = parseFloat(cleaned[index][key].replace(',', '.'))
+        // Placeholders like `"-"` are "no value", not NaN (which would render as "NaN m").
+        cleaned[index][key] = Number.isNaN(number) ? undefined : number
       }
 
       // Change values `"true"` to boolean values `true`
@@ -37,13 +40,5 @@ export const cleanupCsvData = (input): ScenePrimaryProps[] => {
     }),
   )
 
-  // console.log({
-  //   in: input[0],
-  //   flat: flattened[0],
-  //   filt: filtered[0],
-  //   clean: cleaned[0],
-  // });
-  // console.table(filtered[0]);
-  // console.table(cleaned[0]);
   return cleaned
 }

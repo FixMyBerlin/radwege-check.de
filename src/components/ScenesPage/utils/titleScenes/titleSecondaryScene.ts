@@ -1,4 +1,4 @@
-import { isDev } from '~/components/utils'
+import { allowVerboseDebug } from '~/components/utils'
 import { SceneSecondaryProps } from '../../types'
 import {
   textBicycleStreetType,
@@ -10,12 +10,7 @@ import { sceneId } from './textShared.const'
 import { OptionalOptionProps } from './types'
 import { checkAndClean } from './utils'
 
-export type TitleSecondaryScene = Partial<SceneSecondaryProps> &
-  SceneSecondaryProps['sceneId'] &
-  SceneSecondaryProps['bicycleStreetType'] &
-  SceneSecondaryProps['motorVehicleTrafficVolumen'] &
-  SceneSecondaryProps['carriagewayDirection'] &
-  SceneSecondaryProps['parkingCategory']
+export type TitleSecondaryScene = Partial<SceneSecondaryProps>
 
 export const titleSecondaryScene = (
   scene: TitleSecondaryScene,
@@ -24,7 +19,7 @@ export const titleSecondaryScene = (
   },
 ) => {
   const optionalSceneId = includeId ? sceneId(scene) : ''
-  const debug = !process.env.DISABlE_DEBUG_FOR_JEST && isDev
+  const debug = allowVerboseDebug
 
   if (
     ['no_cars'].includes(scene.motorVehicleTrafficVolumen) &&

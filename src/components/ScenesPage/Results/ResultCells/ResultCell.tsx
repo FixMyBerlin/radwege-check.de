@@ -18,7 +18,7 @@ type Props = {
   aggregationConfig: AggregationConfig
 }
 
-export const ResultCell: React.FC<Props> = ({
+export const ResultCell = ({
   keyName,
   bucketActive,
   scene,
@@ -26,7 +26,7 @@ export const ResultCell: React.FC<Props> = ({
   showIcon,
   showHover = true,
   aggregationConfig,
-}) => {
+}: Props) => {
   const titleTranslation = aggregationConfig[keyName]?.resultTitle ||
     aggregationConfig[keyName]?.title || <TranslationMissing value={keyName} />
 
@@ -45,7 +45,7 @@ export const ResultCell: React.FC<Props> = ({
     <section
       title={isDev ? `${keyName}: ${scene[keyName]}` : ''}
       className={clsx(
-        'break-before-avoid border-b py-2 print:py-1 lg:py-3.5',
+        'break-before-avoid border-b py-2 lg:py-3.5 print:py-1',
         { 'hover:bg-stone-50': showHover },
         groupEndIndicator
           ? 'border-dashed border-stone-300 print:border-dotted print:border-stone-200'
@@ -91,10 +91,7 @@ export const ResultCell: React.FC<Props> = ({
               <span>
                 Nutzbare Breite:{' '}
                 <span className="ml-0.5 font-light text-neutral-500">
-                  {formatMeter(
-                    scene.bicycleLaneWidthWithoutBufferAndDooringZoneNumber,
-                    {},
-                  )}
+                  {formatMeter(scene.bicycleLaneWidthWithoutBufferAndDooringZoneNumber, {})}
                 </span>
               </span>
               <InformationCircleIcon className="h-5 w-5 text-gray-200 group-hover:text-gray-600 print:hidden" />
@@ -104,7 +101,7 @@ export const ResultCell: React.FC<Props> = ({
           ))}
 
         {showIcon && scene[keyName] !== 'none' && (
-          <span className="absolute right-1 top-0 text-xxs">
+          <span className="absolute top-0 right-1 text-xxs">
             <Icons forValue={scene[keyName]} className="scale-75" />
           </span>
         )}

@@ -1,6 +1,6 @@
-import { ReportTranslations } from '~/components/ReportPage/translations'
+import type { ReportTranslations } from '~/components/ReportPage/translations'
 
-export type footerMenuItemProps = {
+type footerMenuItemProps = {
   name: string
   to: string
   external?: boolean
@@ -19,17 +19,17 @@ export const footerLinks: footerMenuProp = {
   report: [
     {
       name: '(Deutsch) Forschungsergebnisse Subjektive Sicherheit',
-      to: '/auswertung',
+      to: '/auswertung/',
       lang: 'de',
     },
     {
       name: '(English) Report on subjective safety',
-      to: '/report',
+      to: '/report/',
       lang: 'en',
     },
     {
       name: '(Español) Resultados de la investigación Seguridad subjetiva',
-      to: '/evaluacion',
+      to: '/evaluacion/',
       lang: 'es',
     },
   ],
