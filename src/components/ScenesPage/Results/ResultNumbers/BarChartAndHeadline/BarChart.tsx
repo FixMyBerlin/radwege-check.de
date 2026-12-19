@@ -1,4 +1,5 @@
 import React from 'react'
+import { useTooltip } from '~/components/Tooltip/Tooltip'
 import { formatPercent } from '~/components/utils'
 import { ScenePrimaryProps } from '../../../types'
 import { barColor, barTitle } from '../utils'
@@ -24,18 +25,27 @@ export const BarChart = ({ vote0Unsafe, vote1RatherUnsafe, vote2Save, vote3VeryS
   return (
     <div className="flex h-full w-full flex-col">
       {keys.map((key) => (
-        <div
+        <BarSegment
           key={key}
-          title={`${barTitle[key]}: ${formatPercent(voteValues[key], {})}`}
-          style={{
-            height: `${voteValues[key]}%`,
-            backgroundColor: barColor[key],
-          }}
-          className="w-full"
-        >
-          {' '}
-        </div>
+          text={`${barTitle[key]}: ${formatPercent(voteValues[key], {})}`}
+          height={voteValues[key]}
+          color={barColor[key]}
+        />
       ))}
+    </div>
+  )
+}
+
+const BarSegment = ({ text, height, color }: { text: string; height: number; color: string }) => {
+  const { referenceProps, tooltip } = useTooltip(text, 'right')
+
+  return (
+    <div
+      style={{ height: `${height}%`, backgroundColor: color }}
+      className="w-full"
+      {...referenceProps}
+    >
+      {tooltip}
     </div>
   )
 }
