@@ -393,5 +393,7 @@
   "toc.introduction.hash": "ueber-das-projekt",
   "toc.Results.hash": "statistische-auswertung",
   "toc.Summary.hash": "zusammenfassung",
-  "toc.Team.hash": "wer-steht-hinter-der-umfrage"
+  "toc.Team.hash": "wer-steht-hinter-der-umfrage",
+  "homeLink.label": "Zur Startseite",
+  "homeLink.navLabel": "Startseite"
 }
