@@ -25,113 +25,52 @@ export const Icons = ({ forValue, className }: Props) => {
 
     case 'dashed_line':
       return (
-        <SvgInline
-          src={dashedLineMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={dashedLineMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'solid_line':
-      return (
-        <SvgInline
-          src={solidLineMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
-      )
+      return <SvgInline src={solidLineMarkup} className={clsx(className, 'scale-75')} aria-hidden />
 
     case 'double_line':
       return (
-        <SvgInline
-          src={doubleLineMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={doubleLineMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'restricted_area':
       return (
-        <SvgInline
-          src={restrictedAreaMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={restrictedAreaMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'paved_verge':
       return (
-        <SvgInline
-          src={pavedVergeMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={pavedVergeMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'grass_verge':
       return (
-        <SvgInline
-          src={grassVergeMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={grassVergeMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'grass_verge_with_street_cabinet':
       return (
-        <SvgInline
-          src={streetCabinetMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={streetCabinetMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'bollard_high':
       return (
-        <SvgInline
-          src={bollardHighMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={bollardHighMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'bollard_small':
       return (
-        <SvgInline
-          src={bollardSmallMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
+        <SvgInline src={bollardSmallMarkup} className={clsx(className, 'scale-75')} aria-hidden />
       )
 
     case 'planter':
-      return (
-        <SvgInline
-          src={planterMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
-      )
+      return <SvgInline src={planterMarkup} className={clsx(className, 'scale-75')} aria-hidden />
 
     case 'hedge':
-      return (
-        <SvgInline
-          src={hedgeMarkup}
-          className={clsx(className, 'scale-75')}
-          title={forValue}
-          aria-hidden
-        />
-      )
+      return <SvgInline src={hedgeMarkup} className={clsx(className, 'scale-75')} aria-hidden />
 
     default:
       return (

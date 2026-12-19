@@ -2,6 +2,7 @@ import React from 'react'
 import { renderToString } from 'react-dom/server'
 import { useExperimentAggregationConfig } from '~/components/ScenesPage/store'
 import { SvgInline } from '~/components/Svg/SvgInline'
+import { useTooltip } from '~/components/Tooltip/Tooltip'
 import { isDev } from '~/components/utils'
 import bikeIconMarkup from '../../../Results/ResultNumbers/assets/bike-icon.svg?raw'
 import type { ResultBucketProps } from '../../../types'
@@ -57,30 +58,30 @@ export const ButtonSingleChoice = ({
   const formKey = `${aggregationKey}-${bucket.key}`
   const bucketLabel = aggregationConfig[aggregationKey].buckets[bucket.key] || 'TODO'
 
+  const { referenceProps, tooltip } = useTooltip(
+    [
+      resultFuture === 0
+        ? 'Auswahl würde 0 Ergebnisse zeigen.'
+        : uiCanpress
+          ? `Ergebnisse ${resultFuture ?? '-'}`
+          : 'Auswahl würde die Ergebnisse nicht verändern.',
+      aggregationConfig[aggregationKey]?.tooltipBuckets?.[bucket.key],
+      isDev &&
+        JSON.stringify({
+          resultFuture,
+          uiSelected,
+          uiCanpress,
+          total: paginationTotal,
+          bucketCount: bucket.doc_count,
+          bucketSelected: bucket.selected,
+        }),
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  )
+
   return (
-    <label
-      htmlFor={formKey}
-      className={labelClasses}
-      title={[
-        resultFuture === 0
-          ? 'Auswahl würde 0 Ergebnisse zeigen.'
-          : uiCanpress
-            ? `Ergebnisse ${resultFuture ?? '-'}`
-            : 'Auswahl würde die Ergebnisse nicht verändern.',
-        aggregationConfig[aggregationKey]?.tooltipBuckets?.[bucket.key],
-        isDev &&
-          JSON.stringify({
-            resultFuture,
-            uiSelected,
-            uiCanpress,
-            total: paginationTotal,
-            bucketCount: bucket.doc_count,
-            bucketSelected: bucket.selected,
-          }),
-      ]
-        .filter(Boolean)
-        .join('\n')}
-    >
+    <label htmlFor={formKey} className={labelClasses} {...referenceProps}>
       <input
         id={formKey}
         name={aggregationKey}
@@ -113,6 +114,7 @@ export const ButtonSingleChoice = ({
         }}
         aria-hidden="true"
       />
+      {tooltip}
     </label>
   )
 }
