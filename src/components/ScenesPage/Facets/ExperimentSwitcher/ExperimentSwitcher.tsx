@@ -2,33 +2,29 @@ import { Menu, Transition } from '@headlessui/react'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import React, { Fragment } from 'react'
-import { useStore } from 'zustand'
 import { Link } from '~/components/Link'
-import { useStoreExperimentData } from '../../store'
+import { useExperimentTextKeyState } from '../../store'
 
-export const ExperimentSwitcher: React.FC = () => {
-  const { experimentTextKey } = useStore(useStoreExperimentData)
+export function ExperimentSwitcher() {
+  const experimentTextKey = useExperimentTextKeyState()
 
   const experimentValues = {
     primary: {
       name: 'Hauptstraßen',
-      path: '/hauptstrassen',
+      path: '/hauptstrassen/',
     },
     secondary: {
       name: 'Nebenstraßen',
-      path: '/nebenstrassen',
+      path: '/nebenstrassen/',
     },
   }
 
   return (
     <Menu as="div" className="relative z-20 inline-block text-left">
       <div>
-        <Menu.Button className="inline-flex min-h-[2.125rem] w-full items-center justify-center rounded-md border border-gray-300 pl-[0.6rem] text-sm font-normal text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2 focus:ring-offset-gray-100">
+        <Menu.Button className="inline-flex min-h-[2.125rem] w-full items-center justify-center rounded-md border border-gray-300 pl-[0.6rem] text-sm font-normal text-gray-700 shadow-sm hover:bg-gray-50 focus:ring-2 focus:ring-brand-yellow focus:ring-offset-2 focus:ring-offset-gray-100 focus:outline-none">
           {experimentValues[experimentTextKey]?.name}
-          <ChevronDownIcon
-            className="ml-[1px] mr-1 w-[18px]"
-            aria-hidden="true"
-          />
+          <ChevronDownIcon className="mr-1 ml-[1px] w-[18px]" aria-hidden="true" />
         </Menu.Button>
       </div>
 
@@ -41,7 +37,7 @@ export const ExperimentSwitcher: React.FC = () => {
         leaveFrom="transform opacity-100 scale-100"
         leaveTo="transform opacity-0 scale-95"
       >
-        <Menu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+        <Menu.Items className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none">
           <div className="py-1">
             {Object.entries(experimentValues).map(([key, { name, path }]) => {
               const active = experimentTextKey === key
@@ -52,8 +48,7 @@ export const ExperimentSwitcher: React.FC = () => {
                     to={path}
                     classNameOverwrite={clsx(
                       {
-                        'bg-brand-light-yellow text-gray-500 cursor-default':
-                          active,
+                        'cursor-default bg-brand-light-yellow text-gray-500': active,
                       },
                       { 'hover:bg-stone-100': !active },
                       'block w-full px-4 py-2 text-left text-sm',

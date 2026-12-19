@@ -1,0 +1,27 @@
+# Netlify build for the static Astro site.
+# Netlify installs with Bun because bun.lock exists; BUN_VERSION pins the version (keep in sync with
+# package.json "packageManager" and .github/workflows/ci.yml).
+# @see https://docs.netlify.com/build/configure-builds/manage-dependencies/#bun
+
+[build]
+command = "bun run build"
+publish = "dist"
+
+[build.environment]
+BUN_VERSION = "1.4.4"
+# Node runs the Astro CLI; the version comes from .nvmrc.
+# Use a project-local node_modules on Netlify instead of the local globalStore (bunfig.toml).
+BUN_FLAGS = "--frozen-lockfile --config=bunfig.netlify.toml"
+HUSKY = "0"
+
+# Hashed build assets never change: cache them for a year.
+[[headers]]
+for = "/_astro/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*"
+[headers.values]
+Referrer-Policy = "strict-origin-when-cross-origin"
+X-Content-Type-Options = "nosniff"

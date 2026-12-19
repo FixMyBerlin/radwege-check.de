@@ -1,0 +1,101 @@
+# FMC Dependabot template (tech-stack skill), schedule for Astro sites: first Thursday of the month.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directories:
+      - /
+    schedule:
+      interval: cron
+      cronjob: '0 7 * * THU#1'
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 1
+    exclude-paths:
+      - .claude/**
+      - .cursor/**
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      security-dev-tools:
+        applies-to: security-updates
+        patterns:
+          - 'oxlint*'
+          - 'oxfmt*'
+          - 'vitest*'
+          - 'knip*'
+          - 'husky*'
+          - '@types/*'
+          - 'bun-types'
+          - 'typescript'
+          - '@typescript/typescript-*'
+
+      app-dev-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - '@heroicons/*'
+          - '@astrojs/sitemap'
+          - 'husky'
+          - 'jsdom'
+          - 'knip'
+          - 'oxfmt'
+          - 'oxlint*'
+          - 'oxc-transform-react'
+          - 'taze'
+          - 'vitest'
+          - 'vite'
+          - '@types/*'
+          - 'bun-types'
+          - 'typescript'
+          - '@typescript/typescript-*'
+          - 'csv-parse'
+        update-types:
+          - minor
+          - patch
+
+      app-framework-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - 'astro'
+          - '@astrojs/react'
+          - '@tailwindcss/*'
+          - 'tailwindcss'
+          - 'react'
+          - 'react-dom'
+          - '@types/react*'
+          - 'nuqs'
+          - 'zustand'
+        update-types:
+          - minor
+          - patch
+
+      app-prod-misc-patch:
+        applies-to: version-updates
+        update-types:
+          - patch
+        patterns:
+          - '*'
+        exclude-patterns:
+          - 'astro'
+          - '@astrojs/*'
+          - '@tailwindcss/*'
+          - 'react'
+          - 'react-dom'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: '0 7 * * THU#1'
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 5
+    open-pull-requests-limit: 1
+    groups:
+      actions-minor-patch:
+        update-types:
+          - minor
+          - patch
+        patterns:
+          - '*'

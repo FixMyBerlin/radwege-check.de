@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { HauptstrassenIndexRoute } from '../../components/routes/HauptstrassenIndexRoute'
+import { siteLocationFromUrl } from '../../lib/site-location'
+
+const location = siteLocationFromUrl(Astro.url)
+---
+
+<BaseLayout
+  seo={{
+    canonical: false,
+    title: 'Radwege-Check Hauptstrasse – Alle Varianten filtern',
+  }}
+>
+  <HauptstrassenIndexRoute
+    client:load
+    location={location}
+  />
+</BaseLayout>

@@ -1,6 +1,6 @@
-import React, { Fragment, useState } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import clsx from 'clsx'
+import React, { Fragment, useState } from 'react'
 import { buttonStyles, Link } from '../Link'
 
 type Props = {
@@ -12,23 +12,19 @@ type Props = {
   children: React.ReactNode
 }
 
-export const Modal: React.FC<Props> = ({
+export const Modal = ({
   title,
   titleIcon,
   closeButton,
   className,
   showLegalLine = true,
   children,
-}) => {
+}: Props) => {
   const [open, setOpen] = useState(true)
 
   return (
     <Transition.Root show={open} as={Fragment}>
-      <Dialog
-        as="div"
-        className={clsx(className, 'relaftive z-50')}
-        onClose={setOpen}
-      >
+      <Dialog as="div" className={clsx(className, 'relaftive z-50')} onClose={setOpen}>
         <Transition.Child
           as={Fragment}
           enter="ease-out duration-300"
@@ -52,7 +48,7 @@ export const Modal: React.FC<Props> = ({
               leaveFrom="opacity-100 translate-y-0 sm:scale-100"
               leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             >
-              <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-white px-4 pb-4 pt-5 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-md sm:p-6">
+              <Dialog.Panel className="relative transform overflow-hidden rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-md sm:p-6">
                 <div>
                   {titleIcon && (
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-yellow-200">
@@ -62,7 +58,7 @@ export const Modal: React.FC<Props> = ({
                   <div className="mt-3 text-center sm:mt-5">
                     <Dialog.Title
                       as="h1"
-                      className="text-3xl font-semibold leading-6 text-gray-900"
+                      className="text-3xl leading-6 font-semibold text-gray-900"
                     >
                       {title}
                     </Dialog.Title>
@@ -73,10 +69,7 @@ export const Modal: React.FC<Props> = ({
                   <div className="mt-5 sm:mt-6">
                     <button
                       type="button"
-                      className={clsx(
-                        'inline-flex w-full justify-center',
-                        buttonStyles,
-                      )}
+                      className={clsx('inline-flex w-full justify-center', buttonStyles)}
                       onClick={() => setOpen(false)}
                     >
                       {closeButton}
@@ -85,10 +78,10 @@ export const Modal: React.FC<Props> = ({
                 )}
                 {showLegalLine && (
                   <p className="text-xss mt-4 space-x-5 text-center">
-                    <Link to="/datenschutz" className="text-xxs text-gray-500">
+                    <Link to="/datenschutz/" className="text-xxs text-gray-500">
                       Datenschutz
                     </Link>
-                    <Link to="/kontakt" className="text-xxs text-gray-500">
+                    <Link to="/kontakt/" className="text-xxs text-gray-500">
                       Impressum
                     </Link>
                   </p>

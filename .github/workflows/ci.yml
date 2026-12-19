@@ -1,36 +1,47 @@
-name: Check PR
+name: CI
 
 on: [pull_request]
 
+permissions:
+  contents: read
+
 jobs:
-  run-ci:
-    env:
-      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-    name: Run Type Check & Linters
+  check:
+    name: Type check, lint, format, test, build
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
         with:
-          fetch-depth: 0
+          # Keep in sync with package.json "packageManager" and netlify.toml BUN_VERSION.
+          bun-version: 1.4.4
 
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version-file: .nvmrc
 
-      - name: Install dependencies (with cache)
-        uses: bahmutov/npm-install@HEAD
+      - name: Install dependencies
+        env:
+          HUSKY: '0'
+        # Same install as Netlify: project-local node_modules, no globalStore.
+        run: bun install --frozen-lockfile --config=bunfig.netlify.toml
+
+      - run: bun run check-ci
+      - run: bun run knip
+      - run: bun run build
+
+  dependency-review:
+    name: Dependency Review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/dependency-review-action@v5
         with:
-          install-command: npm install --legacy-peer-deps
-
-      - name: Check types
-        run: npm run type-check
-
-      - name: Check linting
-        run: npm run lint
-
-      - name: Run tests
-        run: npm run test
+          fail-on-severity: high
+          comment-summary-in-pr: true
+          allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, 0BSD, Unlicense, CC0-1.0, CC-BY-4.0, BlueOak-1.0.0, Python-2.0, AGPL-3.0, AGPL-3.0-or-later

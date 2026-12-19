@@ -1,0 +1,3 @@
+# Used only by the Netlify install via BUN_FLAGS (netlify.toml).
+# Intentionally empty: Bun defaults keep packages project-local (no globalStore).
+# No release-age cooldown needed: --frozen-lockfile resolves nothing from the registry.

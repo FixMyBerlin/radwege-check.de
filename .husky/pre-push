@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+set -e
 
-# This is `npm run check`
-# Use `git push --no-verify` to force-skip them.
-npm run type-check
-npm run lint
-npm run test
+. "$(dirname -- "$0")/ensure-bun.sh"
+
+bun run check-pre-push
+
+# Use `git push --no-verify` to skip (sparingly).

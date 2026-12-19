@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteChrome from '../../layouts/SiteChrome.astro'
+import { NebenstrassenSceneRoute } from '../../components/routes/NebenstrassenSceneRoute'
+import { cleanupCsvData } from '../../components/ScenesPage/utils/cleanupCsvData'
+import type { SceneSecondaryProps } from '../../components/ScenesPage/types'
+import { seoForSceneDetailPage } from '../../lib/build-scene-seo'
+import { sceneSlug } from '../../lib/scene-path'
+import { pickSceneFields } from '../../lib/scenes-csv'
+
+export async function getStaticPaths() {
+  const scenes = await getCollection('scenesSecondary')
+  return scenes.map((entry) => ({
+    params: { sceneSlug: sceneSlug(String(entry.data.sceneId)) },
+    props: { entry },
+  }))
+}
+
+type Props = { entry: CollectionEntry<'scenesSecondary'> }
+const { entry } = Astro.props
+
+const scene = cleanupCsvData([pickSceneFields(entry.data, 'secondary')])[0] as SceneSecondaryProps
+const seo = seoForSceneDetailPage(scene, 'secondary')
+---
+
+<BaseLayout seo={seo}>
+  <SiteChrome host={Astro.url.host}>
+    <NebenstrassenSceneRoute client:load scene={scene} />
+  </SiteChrome>
+</BaseLayout>

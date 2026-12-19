@@ -1,20 +1,35 @@
 import { create } from 'zustand'
-import { PresetsScenes } from '../constants'
+import type { PresetsScenes } from '../constants'
+import { useStoreSsr } from './useStoreSsr'
 
-type StorePresetKey = null | string | 'custom'
+/** A key of `presets`, `'custom'` for a hand-made filter, or `null`. */
+type StorePresetKey = null | string
 
-export type StorePreset = {
+type PresetState = {
   presets: PresetsScenes
-  setPresets: (presets: PresetsScenes) => void
-
   currentPresetKey: StorePresetKey
+}
+
+type PresetActions = {
+  setPresets: (presets: PresetsScenes) => void
   setCurrentPresetKey: (newKey: StorePresetKey) => void
 }
 
-export const useStorePreset = create<StorePreset>((set) => ({
-  presets: {},
-  setPresets: (presets) => set({ presets }),
+type StorePreset = PresetState & { actions: PresetActions }
 
+const presetStore = create<StorePreset>((set) => ({
+  presets: {},
   currentPresetKey: null,
-  setCurrentPresetKey: (currentPresetKey) => set({ currentPresetKey }),
+  actions: {
+    setPresets: (presets) => set({ presets }),
+    setCurrentPresetKey: (currentPresetKey) => set({ currentPresetKey }),
+  },
 }))
+
+export const usePresetPresets = () => useStoreSsr(presetStore, (s) => s.presets)
+
+export const usePresetCurrentKey = () => useStoreSsr(presetStore, (s) => s.currentPresetKey)
+
+export const usePresetActions = () => useStoreSsr(presetStore, (s) => s.actions)
+
+export const getPresetActions = () => presetStore.getState().actions
