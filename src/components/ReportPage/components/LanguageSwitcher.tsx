@@ -45,7 +45,7 @@ export function LanguageSwitcher() {
 
           <AnimatePresence>
             {open && (
-              <Menu.Items static as={Fragment}>
+              <Menu.Items static modal={false} as={Fragment}>
                 <motion.div
                   {...panel}
                   className="absolute right-0 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"

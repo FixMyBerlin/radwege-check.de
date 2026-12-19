@@ -26,9 +26,10 @@ export const FacetsMobileDropdown = ({
             <ChevronDownIcon className="-mr-1 ml-1 h-5 w-5 lg:ml-2" aria-hidden="true" />
           </Menu.Button>
 
+          {/* modal={false}: Headless UI 2 otherwise locks scrolling, and on iOS touch scrolling inside the panel too. */}
           <AnimatePresence>
             {open && (
-              <Menu.Items static as={Fragment}>
+              <Menu.Items static modal={false} as={Fragment}>
                 <motion.div
                   {...panel}
                   className="absolute mt-2 h-[75vh] w-80 origin-top-right overflow-scroll overscroll-contain rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"
