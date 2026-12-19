@@ -16,11 +16,7 @@ export function Hero() {
 
       <p className="max-w-prose">
         Der Radwege-Check lässt dich 1.779 Straßenszenen vergleichen, basierend auf 400.000
-        Bewertungen zu ihrer subjektiven Sicherheit{' '}
-        <Link to="https://fixmyberlin.de/research/subjektive-sicherheit" external blank>
-          im Straßencheck
-        </Link>
-        .
+        Bewertungen zu ihrer subjektiven Sicherheit <Link to="/auswertung/">im Straßencheck</Link>.
       </p>
     </section>
   )

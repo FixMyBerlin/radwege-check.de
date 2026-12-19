@@ -124,9 +124,7 @@ export const ScenePage = ({ scene }: Props) => {
                 Die Zahlen zur Bewertung der Radverkehrsführungsformen basieren aus einer
                 umfassenden Online Umfrage. Die{' '}
                 <Link
-                  to="https://fixmyberlin.de/research/subjektive-sicherheit"
-                  external
-                  blank
+                  to="/auswertung/"
                   classNameOverwrite="underline decoration-neutral-300 hover:decoration-white"
                 >
                   Ergebnisse können in unserem Report nachgelesen werden
