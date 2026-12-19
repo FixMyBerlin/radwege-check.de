@@ -1,5 +1,6 @@
 export * from './ButtonWrapper'
 export * from './Headline'
+export * from './HomeLink'
 export * from './images'
 export * from './LanguageSwitcher'
 export * from './LogoWrapper'

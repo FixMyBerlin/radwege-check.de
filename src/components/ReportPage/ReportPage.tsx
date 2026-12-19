@@ -1,6 +1,6 @@
 import React from 'react'
 import { IntlProvider } from 'react-intl'
-import { LanguageSwitcher } from './components'
+import { HomeLink, LanguageSwitcher } from './components'
 import {
   SectionAbout,
   SectionDataset,
@@ -21,6 +21,7 @@ type Props = {
 export const ReportPage = ({ lang, translationKeys }: Props) => {
   return (
     <IntlProvider locale={lang} messages={translationKeys} defaultLocale="de">
+      <HomeLink />
       <LanguageSwitcher />
       <SectionTableOfContents />
       <SectionHeader />
