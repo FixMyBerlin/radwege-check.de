@@ -1,9 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { HauptstrassenIndexRoute } from '../../components/routes/HauptstrassenIndexRoute'
-import { siteLocationFromUrl } from '../../lib/site-location'
-
-const location = siteLocationFromUrl(Astro.url)
 ---
 
 <BaseLayout
@@ -14,6 +11,5 @@ const location = siteLocationFromUrl(Astro.url)
 >
   <HauptstrassenIndexRoute
     client:load
-    location={location}
   />
 </BaseLayout>

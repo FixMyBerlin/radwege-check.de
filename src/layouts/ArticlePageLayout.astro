@@ -4,7 +4,6 @@ import ArticleHero from '~/layouts/ArticleHero.astro'
 import SiteChrome from '~/layouts/SiteChrome.astro'
 
 interface Props {
-  host: string
   showEnglishLanguageTeaser?: boolean
   maxWidthClass?: string
   prose?: boolean
@@ -12,7 +11,6 @@ interface Props {
 }
 
 const {
-  host,
   showEnglishLanguageTeaser = true,
   maxWidthClass = 'max-w-prose',
   prose = true,
@@ -27,7 +25,7 @@ const articleClass = clsx(
 )
 ---
 
-<SiteChrome host={host} showEnglishLanguageTeaser={showEnglishLanguageTeaser} mainClass="bg-white">
+<SiteChrome showEnglishLanguageTeaser={showEnglishLanguageTeaser} mainClass="bg-white">
   <ArticleHero printHideHeader={printHideHeader} />
   <article class={articleClass}>
     <slot />
